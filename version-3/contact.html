@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Generate Design</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contact">
+
+<style>
+.cw{padding:clamp(150px,15vw,210px) 0 clamp(100px,11vw,160px)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,110px);align-items:start}
+.cg h1{font-size:clamp(100px,16vw,280px);line-height:.8}
+.clap{width:clamp(120px,12vw,170px);margin:0 0 30px;display:block;overflow:visible}
+.no-fx .clap .arm{transform-box:view-box;transform-origin:8px 40px;transform:rotate(-24deg);transition:transform .25s cubic-bezier(.6,0,.9,.4)}
+.no-fx .clap.snap .arm{transform:rotate(0)}
+.cg .lead{margin:26px 0 40px}
+.call{display:grid;border-top:1px solid var(--line)}
+.call a,.call div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .4s}
+.call a:hover{background:linear-gradient(90deg,rgba(167,118,77,.12),transparent 70%)}
+.call b{font:400 clamp(24px,2.2vw,34px)/1.1 var(--title);text-transform:uppercase}
+.call a:hover b{color:var(--amber)}
+@media(max-width:900px){.cg{grid-template-columns:1fr}}
+@media(max-width:520px){.call a,.call div{grid-template-columns:1fr;gap:6px}}
+form{display:grid;gap:30px;border:1px solid var(--line);padding:clamp(26px,3.4vw,50px);position:relative}
+form::before{content:"Scene 01 · Take 01";position:absolute;top:-9px;left:24px;background:var(--bg);padding:0 12px;font:600 11px var(--ui);letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.f{position:relative}
+.f input,.f textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--bone);font:500 18px var(--body);padding:26px 0 10px;outline:0;border-radius:0;resize:vertical}
+.f textarea{min-height:120px}
+.f label{position:absolute;left:0;top:26px;font:600 12px var(--ui);letter-spacing:.24em;text-transform:uppercase;color:var(--smoke);pointer-events:none;transition:.35s var(--ease)}
+.f::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--amber);transition:width .7s var(--slow)}
+.f:focus-within::after{width:100%}
+.f input:focus+label,.f input:not(:placeholder-shown)+label,.f textarea:focus+label,.f textarea:not(:placeholder-shown)+label{top:0;font-size:10px;color:var(--amber)}
+.f.bad input{border-bottom-color:#d9534a}
+.f .err{display:none;color:#e58a83;font-size:13px;margin-top:6px}
+.f.bad .err{display:block}
+fieldset{border:0;padding:0;margin:0}
+legend{font:600 12px var(--ui);letter-spacing:.24em;text-transform:uppercase;color:var(--smoke);margin-bottom:14px}
+.gen{display:flex;flex-wrap:wrap;gap:8px}
+.gen label{position:relative}
+.gen input{position:absolute;opacity:0;width:1px;height:1px}
+.gen span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);font:600 11px var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--smoke);cursor:pointer;transition:.35s}
+.gen span:hover{border-color:var(--bone);color:var(--bone)}
+.gen input:checked+span{background:var(--bone);color:#000;border-color:var(--bone)}
+.gen input:focus-visible+span{outline:2px solid var(--amber);outline-offset:2px}
+.send .sp{display:none;width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.25);border-top-color:#000;animation:spin .8s linear infinite}
+.send.busy .lb2,.send.busy svg{display:none}.send.busy .sp{display:block}
+.note{margin:0;color:var(--ash);font-size:13px}
+.wrapd{display:none;text-align:center;border:1px solid var(--line);padding:clamp(50px,6vw,90px) 30px}
+.wrapd.on{display:block}
+.wrapd h2{font-size:clamp(64px,8vw,130px)}
+.wrapd p{color:var(--smoke);margin:16px auto 30px;max-width:40ch}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+</style>
+
+<section class="cw">
+  <div class="wrap cg">
+    <div>
+      <svg class="clap" id="clap" viewBox="0 0 120 100" aria-hidden="true">
+        <rect x="8" y="40" width="104" height="56" fill="#141414" stroke="#ece6dd" stroke-width="2"/>
+        <path d="M8 56h104" stroke="#ece6dd" stroke-width="1.5"/><text x="16" y="74" fill="#d9a877" font-family="Montserrat" font-size="8" textLength="86" lengthAdjust="spacingAndGlyphs">GENERATE · TAKE 1</text>
+        <text x="16" y="88" fill="#8a857e" font-family="Montserrat" font-size="6" textLength="86" lengthAdjust="spacingAndGlyphs">RALEIGH, NC · SINCE 1998</text>
+        <g class="arm"><rect x="8" y="26" width="104" height="14" fill="#ece6dd"/><path d="M18 26l10 14M38 26l10 14M58 26l10 14M78 26l10 14M98 26l10 14" stroke="#050505" stroke-width="6"/></g>
+      </svg>
+      <p class="cap am" style="margin:0 0 14px">Contact</p>
+      <h1 data-split="load">Action.</h1>
+      <p class="lead">Tell us about your brand, product or website. Call, drop by the studio, or send a few details and we'll be in touch.</p>
+      <div class="call">
+        <a href="tel:+19198456310"><span class="cap">Call</span><b>919-845-6310</b></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=8311%20Six%20Forks%20Rd%20Suite%20201%20Raleigh%20NC%2027615" target="_blank" rel="noopener"><span class="cap">Location</span><b>8311 Six Forks Rd., Suite 201, Raleigh, NC 27615</b></a>
+        <a href="https://generatedesign.com/contact-generate-design/" target="_blank" rel="noopener"><span class="cap">Online</span><b>generatedesign.com</b></a>
+      </div>
+    </div>
+
+    <div>
+      <!-- Front-end demo only: connect to WPForms / Contact Form 7 / Gravity Forms in WordPress -->
+      <form id="f" novalidate>
+        <h2 class="t-m">Pitch us <span class="am">your story</span></h2>
+        <div class="two">
+          <div class="f"><input id="n" placeholder=" " autocomplete="name" required><label for="n">Your name</label><span class="err">Please add your name.</span></div>
+          <div class="f"><input id="e" type="email" placeholder=" " autocomplete="email" required><label for="e">Email</label><span class="err">Please add a valid email.</span></div>
+        </div>
+        <div class="f"><input id="co" placeholder=" " autocomplete="organization"><label for="co">Company</label></div>
+        <fieldset><legend>Genre</legend><div class="gen" id="gen"></div></fieldset>
+        <div class="f"><textarea id="m" placeholder=" "></textarea><label for="m">The plot (tell us about the project)</label></div>
+        <button class="btn solid send" type="submit" style="justify-self:start"><span class="lb2">Roll camera</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h18M15 6l6 6-6 6"/></svg><span class="sp"></span></button>
+        <p class="note">This form is a design preview. Connect it to the studio's form plugin before launch.</p>
+      </form>
+      <div class="wrapd" id="done" role="status"><p class="cap am">Cut! Print it.</p><h2>That's a <span class="am">wrap.</span></h2><p>Thanks, <span id="dn"></span>. This preview doesn't send anything yet. Once connected, the team will be in touch.</p><button class="btn" id="again" type="button">New take</button></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const { esc } = GD;
+  document.getElementById("gen").innerHTML = ["Branding", "Packaging", "Website", "Print", "Marketing", "App / software", "Environmental"].map(s => `<label><input type="checkbox" value="${esc(s)}"><span>${esc(s)}</span></label>`).join("");
+  const f = document.getElementById("f"), done = document.getElementById("done"), clap = document.getElementById("clap");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    let ok = true;
+    [["n", v => v.trim().length > 1], ["e", v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)]].forEach(([id, t]) => {
+      const el = document.getElementById(id), g = t(el.value);
+      el.parentElement.classList.toggle("bad", !g);
+      if (!g && ok) { el.focus(); ok = false; }
+    });
+    if (!ok) return;
+    const b = f.querySelector(".send"); b.classList.add("busy");
+    if (window.gsap) gsap.to("#clap .arm", { rotate: 0, svgOrigin: "8 40", duration: .16, ease: "power4.in" }); else clap.classList.add("snap");
+    setTimeout(() => { b.classList.remove("busy"); document.getElementById("dn").textContent = document.getElementById("n").value.trim().split(" ")[0]; f.style.display = "none"; done.classList.add("on"); }, 1000);
+  });
+  f.querySelectorAll("input").forEach(i => i.addEventListener("input", () => i.parentElement.classList.remove("bad")));
+  document.getElementById("again").addEventListener("click", () => { f.reset(); clap.classList.remove("snap"); if (window.gsap) gsap.to("#clap .arm", { rotate: -24, svgOrigin: "8 40", duration: .4 }); done.classList.remove("on"); f.style.display = ""; });
+}
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fancy.js"></script>
+<script>
+  if (window.FX?.ok) gsap.set("#clap .arm", { rotate: -24, svgOrigin: "8 40" }); gsap.to("#clap .arm", { rotate: 0, duration: .18, ease: "power4.in", delay: .9, yoyo: true, repeat: 1, repeatDelay: .25 });
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Generate Design</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contact">
+
+<style>
+.cw{padding:clamp(160px,15vw,210px) 0 clamp(90px,10vw,140px)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.cg h1{font-size:clamp(64px,10vw,160px);font-weight:800;letter-spacing:-.065em;line-height:.85}
+.cg h1 em{color:var(--copper);font-size:1.06em}
+.cg .lead{margin:26px 0 40px}
+.big-links{display:grid;border-top:1.5px solid var(--ink)}
+.bl{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding .5s var(--ease)}
+.bl:hover{padding-left:12px}
+.bl small{font:italic 19px var(--serif);color:var(--copper)}
+.bl b{font:700 clamp(18px,1.7vw,24px)/1.3 var(--display);letter-spacing:-.03em}
+.bl .ar{width:44px;height:44px;border-radius:50%;background:var(--paper);box-shadow:var(--clay);display:grid;place-items:center;transition:.45s var(--ease)}
+.bl .ar svg{width:16px;height:16px}
+.bl:hover .ar{background:var(--ink);color:#fff;transform:rotate(-45deg)}
+.open{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font:italic 20px var(--serif);color:var(--dim)}
+.open i{width:9px;height:9px;border-radius:50%;background:#5fbf86;box-shadow:0 0 0 0 rgba(95,191,134,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 10px rgba(95,191,134,0)}100%{box-shadow:0 0 0 0 rgba(95,191,134,0)}}
+@media(max-width:900px){.cg{grid-template-columns:1fr}}
+
+.fc{padding:clamp(26px,3.6vw,48px)}
+form{display:grid;gap:26px}
+form h2{font-size:clamp(26px,2.4vw,34px)}
+form h2 em{color:var(--copper)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.uf{position:relative}
+.uf input,.uf textarea{width:100%;border:0;border-bottom:1.5px solid var(--line2);background:transparent;padding:26px 0 10px;font:500 18px var(--body);color:var(--ink);outline:none;border-radius:0;resize:vertical}
+.uf textarea{min-height:110px}
+.uf label{position:absolute;left:0;top:24px;font:italic 21px var(--serif);color:var(--mute);pointer-events:none;transition:.3s var(--ease)}
+.uf::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad);transition:width .6s var(--ease)}
+.uf:focus-within::after{width:100%}
+.uf input:focus+label,.uf input:not(:placeholder-shown)+label,.uf textarea:focus+label,.uf textarea:not(:placeholder-shown)+label{top:0;font:600 12px var(--display);color:var(--copper-d)}
+.uf.bad input{border-bottom-color:#c4524a}
+.uf .err{display:none;color:#b4453d;font-size:13px;margin-top:6px}
+.uf.bad .err{display:block}
+fieldset{border:0;padding:0;margin:0}
+legend{font:italic 20px var(--serif);color:var(--copper);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{position:relative}
+.tag input{position:absolute;opacity:0;width:1px;height:1px}
+.tag span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font:600 14px var(--display);cursor:pointer;transition:.35s var(--ease)}
+.tag span i{width:20px;height:20px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 2px 6px -2px rgba(0,0,0,.2);transition:.4s var(--ease)}
+.tag span i::before{content:"+";font:700 15px/1 var(--display);color:var(--copper)}
+.tag:hover span{border-color:var(--copper)}
+.tag input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.tag input:checked+span i{transform:rotate(135deg);background:var(--copper)}
+.tag input:checked+span i::before{color:#fff}
+.tag input:focus-visible+span{outline:2px solid var(--copper);outline-offset:2px}
+.rng{display:grid;gap:12px}
+.rng output{font:italic 34px var(--serif);color:var(--ink)}
+.rng input{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--copper) var(--p,30%),var(--sand) var(--p,30%));outline:none}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--ink);border:5px solid var(--paper);box-shadow:0 6px 16px -4px rgba(23,18,13,.5);cursor:pointer;transition:transform .3s}
+.rng input::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.rng input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:5px solid var(--paper);cursor:pointer}
+.rng .sc{display:flex;justify-content:space-between;font:600 12px var(--display);color:var(--mute)}
+.send{justify-self:start}
+.send .sp{display:none;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite}
+.send.busy .lb2,.send.busy .ar{display:none}.send.busy .sp{display:block}
+.note{margin:0;font-size:13px;color:var(--mute)}
+.ok{display:none;text-align:center;padding:30px 0}
+.ok.on{display:block}
+.ok .seal{width:110px;height:110px;margin:0 auto 20px;border-radius:50%;background:var(--ink);display:grid;place-items:center;animation:popIn .8s cubic-bezier(.3,1.6,.5,1)}
+.ok .seal svg{width:50px;height:50px}
+.ok .seal path{stroke:var(--peach);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:dr .6s .4s var(--ease) forwards}
+@keyframes popIn{from{transform:scale(0) rotate(-90deg)}}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ok h3{font:italic 400 clamp(36px,4vw,54px)/1 var(--serif)}
+.ok p{color:var(--dim)}
+@media(max-width:560px){.two{grid-template-columns:1fr}.bl{grid-template-columns:1fr auto}.bl small{grid-column:1/-1}}
+</style>
+
+<section class="cw">
+  <div class="wrap cg">
+    <div>
+      <span class="pill"><b>Contact</b>We'd love to hear from you</span>
+      <h1 data-split="load" style="margin-top:24px">Say <em>hello.</em></h1>
+      <p class="lead">Tell us about your brand, product or website. Call, drop by the studio, or send a few details and we'll be in touch.</p>
+      <div class="big-links">
+        <a class="bl" href="tel:+19198456310"><small>Call</small><b>919-845-6310</b><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="bl" href="https://www.google.com/maps/search/?api=1&query=8311%20Six%20Forks%20Rd%20Suite%20201%20Raleigh%20NC%2027615" target="_blank" rel="noopener"><small>Visit</small><b>8311 Six Forks Rd., Suite 201<br>Raleigh, NC 27615</b><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="bl" href="https://generatedesign.com/contact-generate-design/" target="_blank" rel="noopener"><small>Online</small><b>generatedesign.com</b><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <span class="open"><i></i>Now booking new projects</span>
+    </div>
+
+    <div class="fc clay">
+      <!-- Front-end demo only: connect to WPForms / Contact Form 7 / Gravity Forms in WordPress -->
+      <form id="f" novalidate>
+        <h2>Start a <em>project</em></h2>
+        <div class="two">
+          <div class="uf"><input id="n" placeholder=" " autocomplete="name" required><label for="n">Your name</label><span class="err">Please add your name.</span></div>
+          <div class="uf"><input id="e" type="email" placeholder=" " autocomplete="email" required><label for="e">Email address</label><span class="err">Please add a valid email.</span></div>
+        </div>
+        <div class="uf"><input id="co" placeholder=" " autocomplete="organization"><label for="co">Company</label></div>
+        <fieldset><legend>I'm interested in…</legend><div class="tags" id="tags"></div></fieldset>
+        <fieldset class="rng"><legend>Estimated budget</legend><output id="bo">$25,000</output>
+          <input type="range" id="bud" min="5000" max="100000" step="5000" value="25000" aria-label="Estimated budget">
+          <div class="sc"><span>$5k</span><span>$100k+</span></div></fieldset>
+        <div class="uf"><textarea id="m" placeholder=" "></textarea><label for="m">Tell us about the project</label></div>
+        <button class="btn send" type="submit"><span class="lb2">Send enquiry</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sp"></span></button>
+        <p class="note">This form is a design preview. Connect it to the studio's form plugin before launch.</p>
+      </form>
+      <div class="ok" id="ok" role="status"><div class="seal"><svg viewBox="0 0 50 50"><path d="M13 26l8 8 16-17"/></svg></div><h3>Thank you, <span id="nm"></span>.</h3><p>This preview doesn't send anything yet. Once connected, the team will be in touch.</p><button class="btn-o" id="again" type="button">Send another</button></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const { esc } = GD;
+  document.getElementById("tags").innerHTML = ["Branding", "Packaging", "Website", "Print", "Marketing", "App / software", "Environmental"].map(s => `<label class="tag"><input type="checkbox" value="${esc(s)}"><span><i></i>${esc(s)}</span></label>`).join("");
+  const bud = document.getElementById("bud"), bo = document.getElementById("bo");
+  const upd = () => { const v = +bud.value; bo.textContent = v >= 100000 ? "$100,000+" : "$" + v.toLocaleString("en-US"); bud.style.setProperty("--p", ((v - 5000) / 95000 * 100) + "%"); };
+  bud.addEventListener("input", upd); upd();
+  const f = document.getElementById("f"), ok = document.getElementById("ok");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    let good = true;
+    [["n", v => v.trim().length > 1], ["e", v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)]].forEach(([id, t]) => {
+      const el = document.getElementById(id), g = t(el.value);
+      el.parentElement.classList.toggle("bad", !g);
+      if (!g && good) { el.focus(); good = false; }
+    });
+    if (!good) return;
+    const b = f.querySelector(".send"); b.classList.add("busy");
+    setTimeout(() => { b.classList.remove("busy"); document.getElementById("nm").textContent = document.getElementById("n").value.trim().split(" ")[0]; f.style.display = "none"; ok.classList.add("on"); }, 1100);
+  });
+  f.querySelectorAll("input").forEach(i => i.addEventListener("input", () => i.parentElement.classList.remove("bad")));
+  document.getElementById("again").addEventListener("click", () => { f.reset(); upd(); ok.classList.remove("on"); f.style.display = ""; });
+}
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fancy.js"></script>
+</body>
+</html>

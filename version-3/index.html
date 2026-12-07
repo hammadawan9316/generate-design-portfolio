@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generate Design — Portfolio</title>
+<meta name="description" content="Selected branding, packaging, web, print and environmental design work by Generate Design, Raleigh NC.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+
+<!-- ========== OPENING: letterbox + slideshow ========== -->
+<style>
+.open{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#000}
+.slides{position:absolute;inset:0}
+.slides figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s var(--slow)}
+.slides figure.on{opacity:1}
+.slides img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) contrast(1.08) saturate(.9);transform:scale(1.15);transition:transform 9s linear}
+.slides figure.on img{transform:scale(1)}
+.open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.6),transparent 30%,transparent 55%,rgba(5,5,5,.95))}
+.lbx{position:absolute;left:0;right:0;z-index:5;height:50%;background:#000;transition:height 1.6s var(--slow) .3s}
+.lbx.t{top:0}.lbx.b{bottom:0}
+.opened .lbx{height:7%}
+.no-fx .lbx{height:7%;transition:none}
+.ostory{position:absolute;z-index:6;left:var(--pad);right:var(--pad);top:calc(7% + 76px);display:flex;gap:6px}
+.ostory button{flex:1;height:22px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.ostory button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(236,230,221,.22)}
+.ostory button i{position:absolute;left:0;top:10px;height:2px;width:0;background:var(--bone)}
+.ostory button.done i{width:100%}
+.ostory button.on i{animation:fillw 6.5s linear forwards}
+@keyframes fillw{to{width:100%}}
+.otxt{position:absolute;z-index:6;left:var(--pad);right:var(--pad);bottom:calc(7% + clamp(26px,4vw,56px));display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;align-items:end}
+.otxt h1{font-size:clamp(66px,12.5vw,220px);line-height:.84}
+.otxt h1 .am{display:block}
+.now{justify-self:end;text-align:right;display:grid;gap:12px;justify-items:end}
+.now b{font:400 clamp(26px,2.4vw,38px)/1 var(--title);text-transform:uppercase}
+.now a{text-decoration:none}
+@media(max-width:860px){.otxt{grid-template-columns:1fr}.now{justify-self:start;text-align:left;justify-items:start}}
+</style>
+<section class="open" id="open" aria-label="Featured work">
+  <div class="slides" id="slides"></div>
+  <span class="lbx t" aria-hidden="true"></span><span class="lbx b" aria-hidden="true"></span>
+  <div class="ostory" id="ostory"></div>
+  <div class="otxt">
+    <div><p class="cap am" style="margin:0 0 18px">Generate Design presents</p><h1 data-split="load">Putting brands <span class="am">in motion</span></h1></div>
+    <div class="now"><span class="cap">Now showing</span><a href="#" id="nowA"><b id="nowT"></b></a><span class="cap" id="nowM"></span></div>
+  </div>
+</section>
+
+<!-- ========== STATEMENT ========== -->
+<style>
+.stm{padding:clamp(120px,14vw,220px) 0;text-align:center}
+.stm p.big{margin:30px auto 0;max-width:20ch;font:400 clamp(46px,6.6vw,112px)/.95 var(--title);text-transform:uppercase}
+.stm .lw{opacity:.14}
+.no-fx .stm .lw{opacity:1}
+.stm .lead{margin:40px auto 0}
+</style>
+<section class="stm">
+  <div class="wrap">
+    <p class="cap am">Prologue</p>
+    <p class="big" id="stmt">Whatever business you're in, our business is <span class="am">your success.</span></p>
+    <p class="lead">For more than 25 years, Generate has turned ambitious ideas into brands, packaging, websites and spaces people remember.</p>
+  </div>
+</section>
+
+<!-- ========== SCENES (pinned, image expands) ========== -->
+<style>
+.scene{position:relative;height:100svh;overflow:hidden}
+.scene .frame{position:absolute;inset:0;overflow:hidden;background:#111}
+.scene .frame img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) contrast(1.05)}
+.scene .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.85),rgba(5,5,5,.1) 60%)}
+.scene .txt{position:absolute;z-index:2;left:var(--pad);bottom:clamp(40px,8vh,90px);max-width:min(760px,90vw)}
+.scene .txt h2{font-size:clamp(56px,9.4vw,168px);margin:14px 0 20px}
+.scene .txt p{margin:0 0 30px;color:#cfc8be;font-size:18px;max-width:46ch}
+.scene .num{position:absolute;z-index:2;right:var(--pad);top:50%;transform:translateY(-50%);font:400 clamp(120px,18vw,320px)/.8 var(--title);color:transparent;-webkit-text-stroke:1px rgba(236,230,221,.25)}
+@media(max-width:760px){.scene .num{display:none}}
+</style>
+<div id="scenes"></div>
+
+<!-- ========== FILM STRIP ========== -->
+<section style="padding:clamp(80px,9vw,140px) 0 clamp(40px,5vw,70px);overflow:clip" aria-label="Film strip of projects">
+  <div class="wrap rule" style="margin-bottom:40px"><span class="cap am">Reel · <span id="reelN">99</span> projects</span></div>
+  <div class="strip" aria-hidden="true"><div class="t" id="strip"></div></div>
+</section>
+
+<!-- ========== SUBTITLE QUOTES ========== -->
+<style>
+.subs{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.subs .bg{position:absolute;inset:0}
+.subs .bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.32)}
+.subs .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050505,transparent 30%,transparent 60%,#050505)}
+.subs .lbl{position:absolute;z-index:2;top:clamp(80px,12vh,140px);left:0;right:0;text-align:center}
+.subs .box{position:relative;z-index:2;text-align:center;padding:0 var(--pad) clamp(70px,12vh,130px);max-width:1100px}
+.subs .line{display:inline;font:500 clamp(22px,2.4vw,36px)/1.6 var(--body);color:#fff8e8;background:rgba(0,0,0,.72);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.1em .45em}
+.subs .who{display:block;margin-top:22px;font:600 12px var(--ui);letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+.subs .q{transition:opacity .7s var(--ease)}
+.subs .q.fade{opacity:0}
+.subs .ctl{display:flex;justify-content:center;gap:10px;margin-top:30px}
+.subs .ctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--bone);cursor:pointer;display:grid;place-items:center}
+.subs .ctl button:hover{background:var(--bone);color:#000}
+.subs .ctl svg{width:16px;height:16px}
+</style>
+<section class="subs" aria-label="Client testimonials">
+  <div class="bg"><img id="subBg" alt=""></div>
+  <p class="cap am lbl">What the critics… er, clients say</p>
+  <div class="box"><div class="q" id="subQ" aria-live="polite"></div>
+    <div class="ctl"><button id="sP" aria-label="Previous quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><button id="sN" aria-label="Next quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+</section>
+
+<!-- ========== CREDITS ROLL ========== -->
+<section class="band" style="padding-bottom:clamp(60px,7vw,100px)">
+  <div class="wrap">
+    <div class="rule" style="margin-bottom:30px"><span class="cap am">Credits</span></div>
+    <div class="credits"><div class="roll" id="roll"></div></div>
+  </div>
+</section>
+
+<!-- ========== FINALE ========== -->
+<section class="cta">
+  <div class="bgimg"><img id="ctaBg" alt=""></div>
+  <div class="in">
+    <p class="cap am">Coming soon</p>
+    <h2 data-split>The next scene <span class="am">is yours.</span></h2>
+    <p>Got a brand to launch, a product to package or a site to rebuild? Let's make something worth watching.</p>
+    <div class="acts"><a class="btn solid" href="contact.html">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h18M15 6l6 6-6 6"/></svg></a><a class="btn" href="work.html">See the work</a></div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const { esc, arrow, pad } = GD;
+  const by = s => PROJECTS.find(p => p.slug === s);
+  const src = p => p.gallery[0] || p.thumb;
+  document.getElementById("reelN").textContent = PROJECTS.length;
+
+  /* opening slideshow */
+  const show = ["happy-healthy", "storr", "sunkist", "john-deere-gator", "trilliant"].map(by).filter(Boolean);
+  const sl = document.getElementById("slides"), st = document.getElementById("ostory");
+  sl.innerHTML = show.map((p, i) => `<figure class="${i ? "" : "on"}"><img src="${esc(src(p))}" alt="" ${i ? 'loading="lazy"' : ""}></figure>`).join("");
+  st.innerHTML = show.map((p, i) => `<button aria-label="Show ${esc(p.title)}"><i></i></button>`).join("");
+  let si = 0, stT;
+  const go = k => {
+    si = (k + show.length) % show.length;
+    sl.querySelectorAll("figure").forEach((f, j) => f.classList.toggle("on", j === si));
+    st.querySelectorAll("button").forEach((b, j) => { b.classList.remove("on", "done"); void b.offsetWidth; if (j < si) b.classList.add("done"); if (j === si) b.classList.add("on"); });
+    const p = show[si];
+    document.getElementById("nowT").textContent = p.title;
+    document.getElementById("nowM").textContent = `${p.client} · ${p.disciplines[0]}`;
+    document.getElementById("nowA").href = `project.html?p=${p.slug}`;
+    clearTimeout(stT); stT = setTimeout(() => go(si + 1), 6500);
+  };
+  st.querySelectorAll("button").forEach((b, j) => b.addEventListener("click", () => go(j)));
+  go(0);
+  requestAnimationFrame(() => setTimeout(() => document.getElementById("open").classList.add("opened"), 50));
+
+  /* statement words */
+  const wrapWords = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement("span"); s.className = "lw"; s.textContent = w; f.append(s); } }); n.replaceWith(f); }
+    else if (n.nodeType === 1) wrapWords(n);
+  });
+  wrapWords(document.getElementById("stmt"));
+
+  /* scenes */
+  const sc = ["happy-healthy", "storr", "john-deere-gator", "invisalign-go"].map(by).filter(Boolean);
+  document.getElementById("scenes").innerHTML = sc.map((p, i) => `<section class="scene" aria-label="${esc(p.title)}">
+    <div class="frame"><img src="${esc(src(p))}" alt="${esc(p.title)} by Generate Design" loading="lazy"><div class="shade"></div></div>
+    <span class="num" aria-hidden="true">${pad(i + 1)}</span>
+    <div class="txt"><span class="cap am">Scene ${pad(i + 1)} · ${esc(p.client)} · ${esc(p.disciplines[0])}</span><h2>${esc(p.title)}</h2><p>${esc(p.summary || "")}</p>
+      <a class="play" href="project.html?p=${p.slug}"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i>Watch the case study</a></div></section>`).join("");
+
+  /* film strip */
+  const pool = PROJECTS.filter(p => p.thumb && !/Logos|logo/i.test(p.thumb)).slice(0, 14);
+  const g = `<div class="g">${pool.map((p, i) => `<figure><img src="${esc(p.thumb)}" alt="" loading="lazy"><figcaption>${pad(i + 1)} · ${esc(p.client)}</figcaption></figure>`).join("")}</div>`;
+  document.getElementById("strip").innerHTML = g + g;
+
+  /* subtitle quotes */
+  const sq = document.getElementById("subQ"), bgPool = ["storr", "sunkist", "john-deere-gator", "happy-healthy", "invisalign-go", "trilliant", "storr"].map(by);
+  document.getElementById("subBg").src = src(by("storr"));
+  let qi = 0, qT;
+  const showQ = k => {
+    qi = (k + QUOTES.length) % QUOTES.length; sq.classList.add("fade");
+    setTimeout(() => { const q = QUOTES[qi]; sq.innerHTML = `<span class="line">${esc(q.text)}</span><span class="who">${esc(q.name)} · ${esc(q.role)}</span>`; const b = bgPool[qi % bgPool.length]; if (b) document.getElementById("subBg").src = src(b); sq.classList.remove("fade"); }, 350);
+    clearTimeout(qT); qT = setTimeout(() => showQ(qi + 1), 7000);
+  };
+  document.getElementById("sP").addEventListener("click", () => showQ(qi - 1));
+  document.getElementById("sN").addEventListener("click", () => showQ(qi + 1));
+  showQ(0);
+
+  /* credits */
+  const blk = (h, rows) => `<div class="blk"><div class="hd">${esc(h)}</div>${rows.map(([a, b]) => `<div class="r"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("")}</div>`;
+  const credits = blk("Generate Design", [["A production by", "Generate Design"], ["Filmed in", "Raleigh, NC"], ["In production since", "1998"], ["Running time", "25+ years"]]) +
+    blk("Starring", CLIENTS.slice(0, 12).map((c, i) => [i ? "and" : "Starring", c])) +
+    blk("Genres", DISCIPLINES.map(d => [d, PROJECTS.filter(p => p.disciplines.includes(d)).length + " projects"])) +
+    blk("With thanks to", [["Recognised by", "GDUSA"], ["", "Logo Lounge"], ["", "AIGA"], ["", "Google Partners"], ["Proud partner", "Make-A-Wish ENC"]]);
+  document.getElementById("roll").innerHTML = credits + credits;
+  document.getElementById("ctaBg").src = src(by("trilliant") || by("storr"));
+}
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fancy.js"></script>
+<script>
+  if (window.FX?.ok) {
+    gsap.to("#stmt .lw", { opacity: 1, stagger: .1, ease: "none", scrollTrigger: { trigger: "#stmt", start: "top 75%", end: "bottom 40%", scrub: true } });
+    gsap.to("#slides", { scale: 1.12, ease: "none", scrollTrigger: { trigger: "#open", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".otxt", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { trigger: "#open", start: "top top", end: "70% top", scrub: true } });
+    gsap.matchMedia().add("(min-width: 761px)", () => {
+      document.querySelectorAll(".scene").forEach(s => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: s, start: "top top", end: "+=110%", pin: true, scrub: 1 } });
+        tl.fromTo(s.querySelector(".frame"), { clipPath: "inset(22% 30% 22% 30%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none" })
+          .fromTo(s.querySelector(".frame img"), { scale: 1.35 }, { scale: 1, ease: "none" }, 0)
+          .fromTo(s.querySelector(".txt"), { y: 80, opacity: 0 }, { y: 0, opacity: 1, ease: "none" }, .45)
+          .fromTo(s.querySelector(".num"), { opacity: 0, x: 60 }, { opacity: 1, x: 0, ease: "none" }, .3);
+      });
+    });
+    addEventListener("load", () => ScrollTrigger.refresh());
+  }
+</script>
+</body>
+</html>

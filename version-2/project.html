@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project — Generate Design</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="work">
+
+<style>
+.ph{padding:clamp(150px,14vw,200px) 0 0}
+.ph .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:end}
+.crumb{display:flex;gap:10px;align-items:center;font:600 13px var(--display);color:var(--mute);margin-bottom:26px;flex-wrap:wrap}
+.crumb a{text-decoration:none;color:var(--dim)}.crumb a:hover{color:var(--copper)}
+.crumb i{font:italic 16px var(--serif);color:var(--copper)}
+.ph .cl{font:italic 28px var(--serif);color:var(--copper)}
+.ph h1{font-size:clamp(48px,7.6vw,122px);font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:6px}
+.meta{margin:0;border-top:1.5px solid var(--ink)}
+.meta div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.meta dt{font:italic 18px var(--serif);color:var(--copper)}
+.meta dd{margin:0;font:600 15px/1.45 var(--display)}
+.meta a{color:var(--copper-d)}
+.cover{margin-top:clamp(46px,5vw,70px);padding:14px;border-radius:40px;background:var(--paper);box-shadow:var(--clay)}
+.cover .in{border-radius:28px;overflow:hidden;aspect-ratio:16/8;background:var(--sand);position:relative;cursor:zoom-in}
+.cover .in img{width:100%;height:100%;object-fit:cover}
+.cover.lite .in img{object-fit:contain;background:#fff}
+@media(max-width:860px){.ph .top{grid-template-columns:1fr}.cover .in{aspect-ratio:4/3}}
+.pull{max-width:1000px;margin:0 auto;text-align:center;font:italic 400 clamp(32px,4.2vw,62px)/1.1 var(--serif);letter-spacing:-.015em}
+.pull::before{content:"";display:block;width:60px;height:60px;margin:0 auto 26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3d3b1,#a7764d 60%,#7a5332);box-shadow:0 10px 24px -8px rgba(122,83,50,.6)}
+/* story rows */
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);align-items:center;margin-bottom:clamp(60px,8vw,110px)}
+.row:nth-child(even) .ri{order:-1}
+.row .lab{font:italic 26px var(--serif);color:var(--copper)}
+.row h3{font-size:clamp(30px,3.4vw,50px);margin:6px 0 18px;letter-spacing:-.05em}
+.row p{margin:0;font-size:19px;color:var(--dim)}
+.ri{border-radius:30px;overflow:hidden;aspect-ratio:5/4;background:var(--sand);box-shadow:var(--clay);cursor:zoom-in}
+.ri img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ri:hover img{transform:scale(1.05)}
+.ri.blank{display:grid;place-items:center;background:var(--ink);color:var(--peach);cursor:default;font:italic 40px var(--serif);text-align:center;padding:30px}
+@media(max-width:860px){.row{grid-template-columns:1fr}.row:nth-child(even) .ri{order:0}}
+.hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hl{padding:30px}
+.hl b{display:block;font:italic 400 clamp(40px,4.4vw,66px)/.95 var(--serif);color:var(--copper);margin-bottom:12px}
+.hl span{color:var(--dim)}
+@media(max-width:800px){.hls{grid-template-columns:1fr}}
+/* gallery scroller */
+.gs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:30px}
+.gs-ctl{display:flex;gap:8px}
+.gs-ctl button{width:52px;height:52px;border-radius:50%;border:0;background:var(--paper);box-shadow:var(--clay);cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:.3s}
+.gs-ctl button:hover{background:var(--ink);color:#fff}
+.gs-ctl svg{width:20px;height:20px}
+.gs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--pad) 30px;scrollbar-width:none}
+.gs::-webkit-scrollbar{display:none}
+.gs figure{flex:none;width:min(70vw,780px);margin:0;scroll-snap-align:center;border-radius:28px;overflow:hidden;aspect-ratio:16/10;background:var(--sand);box-shadow:var(--clay);cursor:zoom-in}
+.gs figure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.gs figure{width:84vw}}
+.bq{text-align:center;max-width:1050px;margin:0 auto}
+.bq blockquote{margin:0;font:italic 400 clamp(32px,4.2vw,60px)/1.1 var(--serif)}
+.bq blockquote::before{content:"“";color:var(--copper)}.bq blockquote::after{content:"”";color:var(--copper)}
+.bq figcaption{margin-top:26px;font:700 15px var(--display)}.bq figcaption span{display:block;color:var(--mute);font:500 14px var(--body)}
+.lite-card{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:30px;align-items:center;padding:clamp(28px,4vw,50px)}
+.lite-card p{margin:12px 0 0;color:var(--dim);font-size:18px}
+.lite-card .acts{display:flex;flex-direction:column;gap:10px}
+@media(max-width:760px){.lite-card{grid-template-columns:1fr}}
+/* next */
+.nxt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch;border-radius:40px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--paper);box-shadow:var(--clay);transition:transform .6s var(--ease)}
+.nxt:hover{transform:translateY(-6px)}
+.nxt .tx{padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:center}
+.nxt .tx>span:first-child{font:italic 26px var(--serif);color:var(--copper)}
+.nxt .tx b{font:800 clamp(34px,4.6vw,70px)/.95 var(--display);letter-spacing:-.055em;margin:8px 0 22px}
+.nxt .im{min-height:300px;overflow:hidden;background:var(--sand)}
+.nxt .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.nxt:hover .im img{transform:scale(1.06)}
+@media(max-width:760px){.nxt{grid-template-columns:1fr}}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.rel{grid-template-columns:1fr}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:150;background:rgba(246,241,234,.96);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:70px 90px}
+.lb.on{display:flex}
+.lb img{max-height:100%;max-width:100%;border-radius:18px;box-shadow:var(--clay)}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%;transform:translateY(-50%)}.lb .nx{right:20px;top:50%;transform:translateY(-50%)}
+.lb svg{width:20px;height:20px}
+.lb .cnt{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:italic 20px var(--serif);color:var(--copper)}
+@media(max-width:600px){.lb{padding:80px 12px}.lb .pv,.lb .nx{top:auto;bottom:16px;transform:none}}
+</style>
+
+<main id="main"></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="pv" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+  <img alt="">
+  <button class="nx" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <span class="cnt"></span>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const { esc, arrow, card, key } = GD;
+  const slug = new URLSearchParams(location.search).get("p") || PROJECTS[0].slug;
+  const i = Math.max(0, PROJECTS.findIndex(p => p.slug === slug));
+  const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
+  document.title = `${p.title} — Generate Design`;
+  const imgs = p.gallery.length ? [...p.gallery] : (p.thumb ? [p.thumb] : []);
+  if (p.thumb && !imgs.includes(p.thumb) && !p.lite) imgs.push(p.thumb);
+  const pic = (s, a, lazy = true) => s ? `<img src="${esc(s)}" alt="${esc(a)}" ${lazy ? 'loading="lazy"' : ""}>` : "";
+  const alt = n => `${p.title} by Generate Design — image ${n}`;
+  const rel = PROJECTS.filter(x => x !== p && x !== next && x.disciplines.some(d => p.disciplines.includes(d))).sort((a, b) => a.lite - b.lite).slice(0, 3);
+  const storyImg = k => imgs[k] ? `<div class="ri" data-i="${k}">${pic(imgs[k], alt(k + 1))}</div>` : `<div class="ri blank">${esc(p.client)}</div>`;
+
+  document.getElementById("main").innerHTML = `
+  <section class="ph"><div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i>/</i><a href="work.html">Archive</a><i>/</i><a href="work.html#${key(p.disciplines[0])}">${esc(p.disciplines[0])}</a></nav>
+    <div class="top">
+      <div><span class="cl">${esc(p.client)}</span><h1 data-split="load">${esc(p.title)}</h1></div>
+      <dl class="meta">
+        ${p.industry ? `<div><dt>Industry</dt><dd>${esc(p.industry)}</dd></div>` : ""}
+        <div><dt>Discipline</dt><dd>${esc(p.disciplines.join(", "))}${p.year ? " · " + esc(p.year) : ""}</dd></div>
+        <div><dt>Services</dt><dd>${esc(p.services.join(", "))}</dd></div>
+        <div><dt>${p.link ? "Live site" : "Original"}</dt><dd><a href="${esc(p.link || p.source || "https://generatedesign.com/")}" target="_blank" rel="noopener">${p.link ? esc(p.link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) : "generatedesign.com"} ↗</a></dd></div>
+      </dl>
+    </div>
+    <div class="cover ${p.lite ? "lite" : ""}" id="cover"><div class="in" data-i="0">${pic(imgs[0], `${p.title} — ${p.disciplines.join(", ")} by Generate Design`, false) || `<div class="noimg" style="position:absolute;inset:0">${esc(p.title)}</div>`}</div></div>
+  </div></section>
+
+  ${p.summary ? `<section class="band"><div class="wrap"><p class="pull rv">${esc(p.summary)}</p></div></section>` : ""}
+
+  ${p.challenge ? `<section class="band" style="padding-top:0"><div class="wrap">
+    <div class="row"><div class="rv"><span class="lab">The challenge</span><h3>What ${esc(p.client)} needed.</h3><p>${esc(p.challenge)}</p></div>${storyImg(1)}</div>
+    <div class="row"><div class="rv"><span class="lab">Our approach</span><h3>How we solved it.</h3><p>${esc(p.approach)}</p></div>${storyImg(2)}</div>
+    <div class="row"><div class="rv"><span class="lab">The result</span><h3>What it delivered.</h3><p>${esc(p.result)}</p></div>${storyImg(3)}</div>
+    ${p.highlights ? `<div class="hls">${p.highlights.map(([b, s]) => `<div class="hl clay rv"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>` : ""}
+  </div></section>` : `<section class="band" style="padding-top:${p.summary ? 0 : "clamp(60px,7vw,100px)"}"><div class="wrap"><div class="lite-card clay rv">
+    <div><span class="label">About this project</span><h2 class="h-m">${esc(p.title)}</h2><p>${p.summary ? "See the full piece and more images on the Generate Design website." : `A ${esc(p.disciplines[0].toLowerCase())} project for ${esc(p.client)}. See the full piece on the Generate Design website.`}</p></div>
+    <div class="acts"><a class="btn" href="${esc(p.source)}" target="_blank" rel="noopener">View on generatedesign.com <span class="ar">${arrow}</span></a><a class="btn-o" href="work.html#${key(p.disciplines[0])}">More ${esc(p.disciplines[0])} work</a></div>
+  </div></div></section>`}
+
+  ${imgs.length > 4 ? `<section class="band" style="padding-top:0"><div class="wrap gs-head"><div><span class="label">The work</span><h2 class="h-l">Up <em>close.</em></h2></div>
+    <div class="gs-ctl"><button id="gP" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><button id="gN" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+    <div class="gs" id="gs">${imgs.slice(4).map((s, k) => `<figure data-i="${k + 4}">${pic(s, alt(k + 5))}</figure>`).join("")}</div></section>` : ""}
+
+  ${p.quote ? `<section class="band" style="padding-top:0"><div class="wrap"><figure class="bq rv" style="margin:0 auto"><blockquote>${esc(p.quote.text)}</blockquote><figcaption>${esc(p.quote.name)}<span>${esc(p.quote.role)}</span></figcaption></figure></div></section>` : ""}
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <a class="nxt rv" href="project.html?p=${next.slug}"><div class="tx"><span>Next project</span><b>${esc(next.title)}</b><span class="btn" style="align-self:flex-start;font-style:normal">View project <span class="ar">${arrow}</span></span></div>
+      <div class="im">${pic(next.gallery[0] || next.thumb, "") || `<div class="noimg" style="height:100%">${esc(next.title)}</div>`}</div></a>
+    <div class="sh" style="margin-top:clamp(70px,8vw,110px)"><div><span class="label">Keep exploring</span><h2 class="h-l">Related <em>work.</em></h2></div><a class="btn-o" href="work.html">The full archive</a></div>
+    <div class="rel">${rel.map(r => card(r)).join("")}</div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap"><div class="cta rv">
+    <span class="label" style="color:var(--peach)">Like what you see?</span><h2 class="h-l">Let's build <em>yours next.</em></h2>
+    <p>Bring us the brief. We'll bring the ideas.</p>
+    <div class="acts"><a class="btn" href="contact.html">Start a project <span class="ar">${arrow}</span></a><a class="btn-o" href="tel:+19198456310">Call 919-845-6310</a></div>
+  </div></div></section>`;
+
+  const gs = document.getElementById("gs");
+  if (gs) {
+    const step = d => { const f = gs.querySelector("figure"); gs.scrollBy({ left: d * (f.offsetWidth + 18), behavior: "smooth" }); };
+    document.getElementById("gP").addEventListener("click", () => step(-1));
+    document.getElementById("gN").addEventListener("click", () => step(1));
+  }
+  /* lightbox */
+  const lb = document.getElementById("lb"), li = lb.querySelector("img"), cnt = lb.querySelector(".cnt");
+  let cur = 0, opener;
+  const show = k => { cur = (k + imgs.length) % imgs.length; li.src = imgs[cur]; li.alt = alt(cur + 1); cnt.textContent = `${cur + 1} / ${imgs.length}`; };
+  const open = (k, el) => { if (!imgs.length) return; opener = el; show(k); lb.classList.add("on"); window.FX?.lenis?.stop(); lb.querySelector(".x").focus(); };
+  const close = () => { lb.classList.remove("on"); window.FX?.lenis?.start(); opener?.focus?.(); };
+  lb.querySelector(".pv").hidden = lb.querySelector(".nx").hidden = imgs.length < 2;
+  document.querySelectorAll("[data-i]").forEach(el => { el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", "Open image viewer");
+    const go = () => open(+el.dataset.i, el);
+    el.addEventListener("click", go); el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+  lb.querySelector(".x").addEventListener("click", close);
+  lb.querySelector(".pv").addEventListener("click", () => show(cur - 1));
+  lb.querySelector(".nx").addEventListener("click", () => show(cur + 1));
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  addEventListener("keydown", e => { if (!lb.classList.contains("on")) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+}
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fancy.js"></script>
+<script>
+  if (window.FX?.ok) {
+    gsap.from("#cover", { y: 80, rotate: 2, opacity: 0, duration: 1.4, ease: "expo.out", delay: .4 });
+    gsap.to("#cover .in img", { scale: 1.1, ease: "none", scrollTrigger: { trigger: "#cover", start: "top 80%", end: "bottom top", scrub: true } });
+    document.querySelectorAll(".ri:not(.blank)").forEach(r => gsap.from(r, { clipPath: "inset(20% 20% 20% 20% round 30px)", duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: r, start: "top 85%" } }));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work — Generate Design</title>
+<meta name="description" content="The Generate Design archive: branding, packaging, print, web, environmental, digital ads, illustration and app design.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="work">
+
+<style>
+.wh{padding:clamp(160px,15vw,210px) 0 30px}
+.wh .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:end}
+.wh h1{font-size:clamp(64px,10.5vw,170px);font-weight:800;letter-spacing:-.065em;line-height:.85}
+.wh h1 em{color:var(--copper);font-size:1.06em}
+.wh h1 sup{font:italic 400 .22em var(--serif);color:var(--copper);vertical-align:top;position:relative;top:.4em;margin-left:8px;letter-spacing:0}
+.wh .lead{margin:0 0 26px}
+/* underline search */
+.us{position:relative;display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--line2);padding:6px 0 12px;transition:border-color .3s}
+.us::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--grad);transition:width .6s var(--ease)}
+.us:focus-within::after{width:100%}
+.us svg{flex:none;width:24px;height:24px;color:var(--copper)}
+.us input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 clamp(20px,1.8vw,26px) var(--display);letter-spacing:-.02em;color:var(--ink);padding:6px 0;-webkit-appearance:none;appearance:none}
+.us input::placeholder{color:var(--mute);font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.us input::-webkit-search-cancel-button{display:none}
+.us .clr{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:none;place-items:center}
+.us .clr.on{display:grid}
+.us .clr svg{width:14px;height:14px;color:#fff}
+@media(max-width:860px){.wh .top{grid-template-columns:1fr}}
+
+/* sliding segmented filter */
+.seg-w{position:sticky;top:96px;z-index:30;margin-top:clamp(36px,4vw,50px)}
+.seg{position:relative;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(255,253,249,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--clay);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg .thumb{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:var(--ink);transition:left .5s var(--ease),width .5s var(--ease);z-index:0}
+.seg button{position:relative;z-index:1;flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;cursor:pointer;font:600 14px var(--display);color:var(--dim);transition:color .4s;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button.on{color:var(--cream)}
+.seg button i{font:italic 15px var(--serif);margin-left:5px;color:var(--copper);transition:color .4s}
+.seg button.on i{color:var(--peach)}
+
+.res{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:34px 0 26px}
+.res p{margin:0;font:italic 24px var(--serif);color:var(--dim)}
+.res p b{font:800 26px var(--display);color:var(--ink);font-style:normal;letter-spacing:-.03em}
+/* masonry */
+.mas{columns:3 300px;column-gap:22px}
+.mas .pc{break-inside:avoid;margin-bottom:22px;display:block}
+.mas .pc[hidden]{display:none}
+.mas .pc:nth-child(5n+1) .im{aspect-ratio:4/5}
+.mas .pc:nth-child(5n+2) .im{aspect-ratio:1/1}
+.mas .pc:nth-child(5n+3) .im{aspect-ratio:4/3}
+.mas .pc:nth-child(5n+4) .im{aspect-ratio:3/4}
+.mas .pc:nth-child(5n) .im{aspect-ratio:5/4}
+.mas .pc.pop{animation:pop .8s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(30px) rotate(1deg)}}
+.none{display:none;text-align:center;padding:70px 20px}
+.none.on{display:block}
+.none b{display:block;font:italic 400 clamp(40px,5vw,70px)/1 var(--serif);color:var(--copper)}
+.none p{color:var(--dim);margin:14px 0 26px}
+.lm{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:40px}
+.lm[hidden]{display:none}
+.lm p{margin:0;font:italic 20px var(--serif);color:var(--dim)}
+</style>
+
+<section class="wh">
+  <div class="wrap">
+    <div class="top">
+      <h1 data-split="load">The <em>archive.</em><sup id="tot"></sup></h1>
+      <div>
+        <p class="lead">Every project in one place: brands, packs, prints, sites, spaces, apps and more. Search by client or pick a discipline.</p>
+        <label class="us">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search projects</span>
+          <input id="q" type="search" placeholder="Try “Sunkist” or “logo”…" autocomplete="off">
+          <button class="clr" id="clr" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seg-w"><div class="wrap"><div class="seg" id="seg" role="group" aria-label="Filter by discipline"><span class="thumb" id="thumb"></span></div></div></div>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="res"><p id="res" aria-live="polite"></p></div>
+    <div class="mas" id="mas"></div>
+    <div class="none clay" id="none"><b>Nothing here… yet.</b><p>No projects match that search. Try another client or discipline.</p><button class="btn" id="reset" type="button">Show everything</button></div>
+    <div class="lm" id="lm"><p id="lmT"></p><button class="btn" id="more" type="button">Load more work <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></button></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><div class="cta rv">
+  <span class="label" style="color:var(--peach)">Your project could be next</span>
+  <h2 class="h-l">Let's make something <em>worth showing.</em></h2>
+  <p>Tell us what you're building and we'll show you how we'd bring it to life.</p>
+  <div class="acts"><a class="btn" href="contact.html">Start a project <span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn-o" href="about.html">About the studio</a></div>
+</div></div></section>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const { esc, card, key } = GD;
+  const mas = document.getElementById("mas"), seg = document.getElementById("seg"), thumb = document.getElementById("thumb");
+  const q = document.getElementById("q"), clr = document.getElementById("clr"), res = document.getElementById("res");
+  const none = document.getElementById("none"), lm = document.getElementById("lm"), lmT = document.getElementById("lmT");
+  document.getElementById("tot").textContent = `(${PROJECTS.length})`;
+  const PAGE = 12; let f = "all", term = "", limit = PAGE;
+  const ordered = PROJECTS.filter(p => !p.lite).concat(PROJECTS.filter(p => p.lite));
+  mas.innerHTML = ordered.map(p => card(p).replace('class="pc rv ', 'class="pc ')).join("");
+  const cards = [...mas.children];
+  const opts = ["All", ...DISCIPLINES];
+  seg.insertAdjacentHTML("beforeend", opts.map(d => {
+    const n = d === "All" ? PROJECTS.length : PROJECTS.filter(p => p.disciplines.includes(d)).length;
+    return `<button data-f="${key(d)}" aria-pressed="false">${esc(d)}<i>${n}</i></button>`;
+  }).join(""));
+  const moveThumb = () => { const b = seg.querySelector("button.on"); if (b) { thumb.style.left = b.offsetLeft + "px"; thumb.style.width = b.offsetWidth + "px"; } };
+
+  const render = (anim = true) => {
+    const t = term.trim().toLowerCase();
+    const match = cards.filter(c => (f === "all" || c.dataset.d.split(" ").includes(f)) && (!t || c.dataset.q.includes(t)));
+    const show = match.slice(0, limit), before = new Set(cards.filter(c => !c.hidden));
+    cards.forEach(c => c.hidden = true);
+    show.forEach((c, i) => { c.hidden = false; if (anim && !before.has(c)) { c.classList.remove("pop"); void c.offsetWidth; c.style.animationDelay = (i % PAGE) * 40 + "ms"; c.classList.add("pop"); } });
+    seg.querySelectorAll("button").forEach(b => { const on = b.dataset.f === f; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    moveThumb();
+    const dn = f === "all" ? "" : ` in ${esc(opts.find(o => key(o) === f))}`;
+    res.innerHTML = `<b>${match.length}</b> project${match.length === 1 ? "" : "s"}${dn}${t ? `, matching “${esc(term.trim())}”` : ""}`;
+    none.classList.toggle("on", !match.length);
+    lm.hidden = match.length <= limit;
+    lmT.textContent = `Showing ${show.length} of ${match.length}`;
+    window.FX?.ok && ScrollTrigger.refresh();
+  };
+  const setF = v => { f = opts.map(key).includes(v) ? v : "all"; limit = PAGE; history.replaceState(null, "", f === "all" ? location.pathname : "#" + f); render(); seg.querySelector("button.on")?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); };
+  seg.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setF(b.dataset.f); });
+  addEventListener("hashchange", () => setF(location.hash.slice(1)));
+  addEventListener("resize", moveThumb);
+  document.fonts?.ready.then(moveThumb);
+  let tm;
+  q.addEventListener("input", () => { clr.classList.toggle("on", !!q.value); clearTimeout(tm); tm = setTimeout(() => { term = q.value; limit = PAGE; render(); }, 160); });
+  clr.addEventListener("click", () => { q.value = ""; term = ""; clr.classList.remove("on"); render(); q.focus(); });
+  document.getElementById("reset").addEventListener("click", () => { q.value = ""; term = ""; clr.classList.remove("on"); setF("all"); });
+  document.getElementById("more").addEventListener("click", () => { limit += PAGE; render(); });
+  f = opts.map(key).includes(location.hash.slice(1)) ? location.hash.slice(1) : "all";
+  render(false);
+}
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fancy.js"></script>
+</body>
+</html>

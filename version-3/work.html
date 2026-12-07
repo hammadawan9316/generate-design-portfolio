@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work — Generate Design</title>
+<meta name="description" content="All Generate Design work: branding, packaging, print, web, environmental, digital ads, illustration and apps.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="work">
+
+<style>
+.wh{padding:clamp(150px,15vw,210px) 0 0}
+.wh .row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:end}
+.wh h1{font-size:clamp(100px,19vw,330px);line-height:.8}
+.wh h1 sup{font:600 clamp(14px,1.3vw,18px) var(--ui);letter-spacing:.2em;color:var(--amber);vertical-align:top;margin-left:12px;position:relative;top:1.4em}
+.wh .lead{margin:0 0 28px}
+.srch{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:4px 0 14px;position:relative}
+.srch::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--amber);transition:width .7s var(--slow)}
+.srch:focus-within::after{width:100%}
+.srch span.cap{flex:none}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--bone);font:400 clamp(24px,2.2vw,32px) var(--title);text-transform:uppercase;letter-spacing:.02em;padding:6px 0;-webkit-appearance:none;appearance:none}
+.srch input::placeholder{color:var(--ash)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch .clr{flex:none;border:0;background:none;color:var(--smoke);font:600 11px var(--ui);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;display:none;min-height:44px}
+.srch .clr.on{display:block}
+.srch .clr:hover{color:var(--bone)}
+@media(max-width:860px){.wh .row{grid-template-columns:1fr}}
+
+.tabs{position:sticky;top:64px;z-index:30;margin-top:clamp(40px,5vw,70px);background:linear-gradient(180deg,#050505 70%,rgba(5,5,5,0));padding:14px 0 18px}
+.tabs .wrap{display:flex;gap:clamp(16px,2.4vw,34px);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs button{position:relative;flex:none;border:0;background:none;color:var(--smoke);font:600 12px var(--ui);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;padding:16px 0;min-height:48px;transition:color .3s}
+.tabs button sup{font-size:10px;color:var(--ash);margin-left:4px;letter-spacing:0}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--amber);transform:scaleX(0);transition:transform .5s var(--slow)}
+.tabs button:hover{color:var(--bone)}
+.tabs button.on{color:var(--bone)}
+.tabs button.on::after{transform:scaleX(1)}
+.tabs button.on sup{color:var(--amber)}
+
+.cnt{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:30px 0 34px}
+.cnt b{font:400 clamp(30px,3vw,44px) var(--title)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,60px) clamp(20px,2.4vw,36px)}
+.grid .fr:nth-child(4n+1),.grid .fr:nth-child(4n+4){transform:none}
+.grid .fr[hidden]{display:none}
+.grid .fr.pop{animation:pop .9s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(40px)}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.none{display:none;text-align:center;padding:90px 0}
+.none.on{display:block}
+.none h2{font-size:clamp(50px,7vw,110px)}
+.none p{color:var(--smoke);margin:14px 0 30px}
+.more{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:70px}
+.more[hidden]{display:none}
+</style>
+
+<section class="wh">
+  <div class="wrap row">
+    <h1 data-split="load">Work<sup id="tot"></sup></h1>
+    <div>
+      <p class="lead">Every brand, pack, print, site, space and app Generate has put in motion. Search by client or choose a genre.</p>
+      <label class="srch"><span class="cap am">Search</span><input id="q" type="search" placeholder="Sunkist, logo, print…" autocomplete="off" aria-label="Search projects"><button class="clr" id="clr" type="button">Clear</button></label>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Filter by genre"><div class="wrap" id="tabs"></div></nav>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="cnt"><b id="cntB"></b><span class="cap" id="cntS"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="none" id="none"><h2>Cut.</h2><p>No projects match that search. Try another client or genre.</p><button class="btn" id="reset" type="button">Show all work</button></div>
+    <div class="more" id="more"><span class="cap" id="moreT"></span><button class="btn" id="moreB" type="button">Load more work</button></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="bgimg"><img id="ctaBg" alt=""></div>
+  <div class="in"><p class="cap am">Coming soon</p><h2>Your story, <span class="am">next.</span></h2><p>Tell us what you're building and we'll show you how we'd bring it to the screen.</p>
+    <div class="acts"><a class="btn solid" href="contact.html">Start a project</a><a class="btn" href="about.html">About us</a></div></div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const { esc, frame, key } = GD;
+  const grid = document.getElementById("grid"), tabs = document.getElementById("tabs"), q = document.getElementById("q"), clr = document.getElementById("clr");
+  const none = document.getElementById("none"), more = document.getElementById("more");
+  document.getElementById("tot").textContent = PROJECTS.length;
+  const s = PROJECTS.find(p => p.slug === "hasentree") || PROJECTS[0]; document.getElementById("ctaBg").src = s.thumb;
+  const PAGE = 10; let f = "all", term = "", limit = PAGE;
+  const ordered = PROJECTS.filter(p => !p.lite).concat(PROJECTS.filter(p => p.lite));
+  grid.innerHTML = ordered.map((p, i) => frame(p, i + 1)).join("");
+  const cards = [...grid.children];
+  const opts = ["All", ...DISCIPLINES];
+  tabs.innerHTML = opts.map(d => `<button data-f="${key(d)}" aria-pressed="false">${esc(d)}<sup>${d === "All" ? PROJECTS.length : PROJECTS.filter(p => p.disciplines.includes(d)).length}</sup></button>`).join("");
+  const render = (anim = true) => {
+    const t = term.trim().toLowerCase();
+    const match = cards.filter(c => (f === "all" || c.dataset.d.split(" ").includes(f)) && (!t || c.dataset.q.includes(t)));
+    const show = match.slice(0, limit), before = new Set(cards.filter(c => !c.hidden));
+    cards.forEach(c => c.hidden = true);
+    show.forEach((c, i) => { c.hidden = false; if (anim && !before.has(c)) { c.classList.remove("pop"); void c.offsetWidth; c.style.animationDelay = (i % PAGE) * 60 + "ms"; c.classList.add("pop"); } });
+    tabs.querySelectorAll("button").forEach(b => { const on = b.dataset.f === f; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    document.getElementById("cntB").textContent = `${match.length} project${match.length === 1 ? "" : "s"}`;
+    document.getElementById("cntS").textContent = (f === "all" ? "All genres" : opts.find(o => key(o) === f)) + (t ? ` · “${term.trim()}”` : "");
+    none.classList.toggle("on", !match.length);
+    more.hidden = match.length <= limit;
+    document.getElementById("moreT").textContent = `Showing ${show.length} of ${match.length}`;
+    window.FX?.ok && ScrollTrigger.refresh();
+  };
+  const setF = v => { f = opts.map(key).includes(v) ? v : "all"; limit = PAGE; history.replaceState(null, "", f === "all" ? location.pathname : "#" + f); render(); };
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setF(b.dataset.f); });
+  addEventListener("hashchange", () => setF(location.hash.slice(1)));
+  let tm;
+  q.addEventListener("input", () => { clr.classList.toggle("on", !!q.value); clearTimeout(tm); tm = setTimeout(() => { term = q.value; limit = PAGE; render(); }, 160); });
+  clr.addEventListener("click", () => { q.value = ""; term = ""; clr.classList.remove("on"); render(); q.focus(); });
+  document.getElementById("reset").addEventListener("click", () => { q.value = ""; term = ""; clr.classList.remove("on"); setF("all"); });
+  document.getElementById("moreB").addEventListener("click", () => { limit += PAGE; render(); });
+  f = opts.map(key).includes(location.hash.slice(1)) ? location.hash.slice(1) : "all";
+  render(false);
+}
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fancy.js"></script>
+</body>
+</html>

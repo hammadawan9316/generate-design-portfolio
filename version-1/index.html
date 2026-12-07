@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generate Design — Portfolio</title>
+<meta name="description" content="Selected branding, packaging, web, print and environmental design work by Generate Design, Raleigh NC.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+
+<!-- ============ HERO: isometric moving wall of work ============ -->
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:140px 0 90px}
+.iso{position:absolute;inset:-30% -20%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;transform:rotateX(52deg) rotateZ(-32deg);transform-style:preserve-3d;opacity:.55}
+.iso .c{display:flex;flex-direction:column;gap:22px;animation:isoUp 46s linear infinite}
+.iso .c:nth-child(even){animation-name:isoDown;animation-duration:54s}
+.iso .c div{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#15151b;border:1px solid var(--stroke);box-shadow:0 40px 60px -30px #000}
+.iso img{width:100%;height:100%;object-fit:cover}
+@keyframes isoUp{to{transform:translateY(-50%)}}
+@keyframes isoDown{from{transform:translateY(-50%)}to{transform:none}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(7,7,10,.92) 20%,rgba(7,7,10,.55) 60%,rgba(7,7,10,.2)),linear-gradient(180deg,rgba(7,7,10,.6),transparent 25%,transparent 70%,var(--bg))}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.hero h1{font-size:clamp(50px,9vw,142px);font-weight:800;line-height:.9;letter-spacing:-.06em;margin:28px auto 0;max-width:11ch}
+.hero h1 .gt{font-style:italic}
+.hero .lead{margin:28px auto 0;text-align:center}
+.hero .acts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px}
+.proof{display:inline-flex;align-items:center;gap:16px;margin-top:46px;padding:10px 20px 10px 10px;border-radius:999px;font-size:14px;color:var(--dim)}
+.proof .av{display:flex}
+.proof .av span{width:36px;height:36px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font:800 12px var(--display);color:#1a120b;background:var(--grad)}
+.proof .av span:first-child{margin-left:0}
+.proof .av span:nth-child(2){background:#e7d3bd}.proof .av span:nth-child(3){background:#c79466}.proof .av span:nth-child(4){background:#7a5332;color:#fff}
+.proof b{color:#fff}
+.scue{position:absolute;z-index:2;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid var(--stroke2);border-radius:14px}
+.scue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--amber);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+</style>
+<section class="hero" id="top">
+  <div class="iso" id="iso" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="badge glow-border always"><span class="dot"></span>Now booking new projects <span class="tag">Raleigh, NC</span></span>
+    <h1 data-split="load">Putting brands <span class="gt">in motion.</span></h1>
+    <p class="lead">A full-service creative agency since 1998. Branding, packaging, websites, apps and spaces for businesses that are ready to grow.</p>
+    <div class="acts">
+      <a class="btn" href="#work">Explore the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn-g glow-border" href="contact.html">Start a project</a>
+    </div>
+    <div class="proof glass"><span class="av"><span>JD</span><span>SK</span><span>IN</span><span>KK</span></span><span>Trusted by <b>John Deere, Sunkist, Invisalign</b> &amp; more</span></div>
+  </div>
+  <span class="scue" aria-hidden="true"></span>
+</section>
+
+<!-- ============ CLIENT LOGO MARQUEE ============ -->
+<section style="padding:10px 0 60px" aria-label="Clients">
+  <p class="dim" style="text-align:center;font:600 13px var(--display);margin:0 0 22px">Brands we've helped grow</p>
+  <div class="lm"><div class="t" id="lm"></div></div>
+</section>
+
+<!-- ============ BENTO: featured work ============ -->
+<style>
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(190px,17vw,250px);gap:16px}
+.bt{position:relative;border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--stroke);text-decoration:none;isolation:isolate}
+.bt>img,.bt>.noimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
+.bt:hover>img{transform:scale(1.06)}
+.bt.img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,7,10,.85));z-index:0}
+.bt .cap{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-radius:16px;background:rgba(14,14,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--stroke);transform:translateY(8px);transition:transform .5s var(--ease)}
+.bt:hover .cap{transform:none}
+.bt .cap b{display:block;font:700 16px var(--display);color:#fff}
+.bt .cap small{color:var(--dim);font-size:13px}
+.bt .cap .go{flex:none;width:38px;height:38px;border-radius:50%;background:var(--grad);color:#1a120b;display:grid;place-items:center;transition:transform .45s var(--ease)}
+.bt .cap .go svg{width:16px;height:16px}
+.bt:hover .cap .go{transform:rotate(-45deg)}
+.bt.big .cap b{font-size:22px}
+.ba{grid-column:1/5;grid-row:1/3}.bb{grid-column:5/7;grid-row:1/2}.bc{grid-column:5/7;grid-row:2/3}
+.bd2{grid-column:1/3;grid-row:3/5}.be{grid-column:3/7;grid-row:3/4}.bf{grid-column:3/5;grid-row:4/5}.bg2{grid-column:5/7;grid-row:4/5}
+.bh{grid-column:1/4;grid-row:5/6}.bi{grid-column:4/7;grid-row:5/6}
+.stat{padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.stat b{font:800 clamp(56px,6vw,92px)/.85 var(--display);letter-spacing:-.06em}
+.stat p{margin:0;color:var(--dim);font-size:15px}
+.ring{position:absolute;right:22px;top:22px;width:74px;height:74px}
+.ring circle{fill:none;stroke-width:6}
+.ring .bg{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke:url(#rg);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201;transition:stroke-dashoffset 2s var(--ease)}
+.bt.in .ring .fg,.no-fx .ring .fg{stroke-dashoffset:40}
+.qt{padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(140deg,rgba(167,118,77,.22),rgba(255,255,255,.03))}
+.qt p{margin:0;font:600 clamp(16px,1.35vw,19px)/1.4 var(--display);color:#fff;letter-spacing:-.01em}
+.qt small{color:var(--dim);font-size:13px}
+.all{display:flex;flex-direction:column;justify-content:space-between;padding:26px;background:var(--grad);color:#1a120b}
+.all b{font:800 clamp(26px,2.4vw,36px)/1 var(--display);letter-spacing:-.04em}
+.all .go2{align-self:flex-end;width:56px;height:56px;border-radius:50%;background:#1a120b;color:var(--amber);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.all .go2 svg{width:22px;height:22px}
+.all:hover .go2{transform:rotate(-45deg) scale(1.08)}
+@media(max-width:1000px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:230px}
+  .ba{grid-column:1/3;grid-row:auto/span 2}.bb,.bc,.bf,.bg2{grid-column:auto;grid-row:auto}
+  .bd2{grid-column:1/2;grid-row:auto/span 2}.be{grid-column:2/3;grid-row:auto}.bh,.bi{grid-column:auto;grid-row:auto}
+}
+@media(max-width:560px){.bento{grid-template-columns:1fr;grid-auto-rows:260px}.bento>*{grid-column:auto!important;grid-row:auto!important}}
+</style>
+<section class="band" id="work" style="padding-top:clamp(40px,5vw,80px)">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Selected work</span><h2 class="h-l" data-split>Work that <span class="gt">gets noticed.</span></h2></div>
+      <p>A handful of favourites from more than 25 years of branding, packaging, print and digital work.</p></div>
+    <div class="bento" id="bento"></div>
+  </div>
+  <svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f3e3cf"/><stop offset="1" stop-color="#a7764d"/></linearGradient></defs></svg>
+</section>
+
+<!-- ============ WORD + IMAGE MARQUEE ============ -->
+<style>
+.pm{padding:clamp(40px,5vw,70px) 0;overflow:hidden;display:grid;gap:clamp(8px,1vw,14px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pm .row{display:flex;width:max-content;animation:hmq 55s linear infinite}
+.pm .row.r2{animation-direction:reverse;animation-duration:65s}
+.pm:hover .row{animation-play-state:paused}
+.pm .grp{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);padding-right:clamp(18px,2.2vw,34px)}
+.pmw{font:800 clamp(46px,6.6vw,104px)/1.05 var(--display);letter-spacing:-.05em;white-space:nowrap;color:var(--cream);transition:color .4s}
+.r2 .pmw{color:transparent;-webkit-text-stroke:1.4px rgba(243,227,207,.4);transition:-webkit-text-stroke-color .4s,color .4s}
+.pmw:hover{color:var(--amber)}
+.r2 .pmw:hover{color:var(--amber);-webkit-text-stroke-color:var(--amber)}
+.pmi{flex:none;width:clamp(110px,11vw,180px);height:clamp(62px,6.2vw,100px);border-radius:999px;overflow:hidden;border:1px solid var(--stroke2);background:#15151b;box-shadow:0 20px 40px -20px #000;transition:transform .5s var(--ease)}
+.pmi img{width:100%;height:100%;object-fit:cover}
+.pmi:hover{transform:scale(1.08) rotate(-3deg)}
+</style>
+<section class="pm" aria-hidden="true">
+  <div class="row" id="pm1"></div>
+  <div class="row r2" id="pm2"></div>
+</section>
+
+<!-- ============ DISCIPLINES: 3D flip cards ============ -->
+<style>
+.flips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;perspective:1400px}
+.flip{position:relative;height:290px;border:0;padding:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.flip .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.4,.4,1)}
+.flip:hover .in,.flip:focus-visible .in,.flip.on .in{transform:rotateY(180deg)}
+.flip .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.flip .fr{background:var(--panel);border:1px solid var(--stroke)}
+.flip .fr .ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(224,176,129,.25),rgba(167,118,77,.05));border:1px solid rgba(224,176,129,.3);color:var(--amber);box-shadow:0 10px 30px -10px rgba(224,176,129,.5)}
+.flip .fr .ico svg{width:34px;height:34px}
+.flip h3{font-size:24px;margin-top:auto}
+.flip .fr small{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--mute);font:600 13px var(--display)}
+.flip .fr small i{font-style:normal;color:var(--amber)}
+.flip .bk{transform:rotateY(180deg);background:var(--grad);color:#1a120b;justify-content:space-between}
+.flip .bk p{margin:0;font:600 18px/1.4 var(--display)}
+.flip .bk h3{margin:0;font-size:22px}
+.flip .bk a{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;padding:12px 18px;border-radius:999px;background:#1a120b;color:var(--amber);font:700 14px var(--display);text-decoration:none}
+.flip .bk a svg{width:16px;height:16px}
+@media(max-width:1000px){.flips{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flips{grid-template-columns:1fr}.flip{height:240px}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">What we do</span><h2 class="h-l" data-split>One studio. <span class="gt">Every touchpoint.</span></h2></div>
+      <p>Hover or tap a card to flip it, then jump straight to that work.</p></div>
+    <div class="flips" id="flips"></div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.st{padding:30px 26px;position:relative;overflow:hidden}
+.st::after{content:"";position:absolute;right:-50px;bottom:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(224,176,129,.25),transparent 65%)}
+.st b{display:block;font:800 clamp(48px,5vw,76px)/.9 var(--display);letter-spacing:-.06em;color:var(--cream);text-shadow:0 0 40px rgba(224,176,129,.35)}
+.st b sup{font-size:.42em;color:var(--amber);vertical-align:top}
+.st>span{display:block;margin-top:12px;color:var(--dim);font-size:15px}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap stats">
+    <div class="st glass glow-border rv"><b><span class="ct" data-to="99" id="ctP">99</span></b><span>Projects in the portfolio</span></div>
+    <div class="st glass glow-border rv"><b><span class="ct" data-to="25">25</span><sup>+</sup></b><span>Years putting brands in motion</span></div>
+    <div class="st glass glow-border rv"><b><span class="ct" data-to="8" id="ctD">8</span></b><span>Disciplines under one roof</span></div>
+    <div class="st glass glow-border rv"><b><span class="ct" data-to="1998" data-from="1950">1998</span></b><span>Founded in Raleigh, NC</span></div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL WALL ============ -->
+<section class="band" style="padding-top:clamp(40px,5vw,70px)">
+  <div class="wrap">
+    <div class="sh" style="justify-content:center;text-align:center"><div><span class="eyebrow">Client love</span><h2 class="h-l" data-split>Partners, <span class="gt">not vendors.</span></h2></div></div>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="band" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta-p glass glow-border always rv">
+      <span class="eyebrow">Let's get acquainted</span>
+      <h2 class="h-l">Ready to put your brand <span class="gt">in motion?</span></h2>
+      <p class="lead">Tell us about your brand, product or website. We'll come back with ideas, not a sales pitch.</p>
+      <div class="acts"><a class="btn" href="contact.html">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-g" href="tel:+19198456310">Call 919-845-6310</a></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const { esc, arrow, key } = GD;
+  const by = s => PROJECTS.find(p => p.slug === s);
+  const src = p => p ? (p.gallery[0] || p.thumb) : "";
+  document.getElementById("ctP").dataset.to = PROJECTS.length;
+  document.getElementById("ctD").dataset.to = DISCIPLINES.length;
+
+  /* isometric wall: 5 columns of project images, duplicated for a seamless loop */
+  const pool = PROJECTS.filter(p => p.thumb && !/Logos|logo/i.test(p.thumb)).slice(0, 30);
+  const cols = [0, 1, 2, 3, 4].map(c => pool.filter((_, i) => i % 5 === c));
+  document.getElementById("iso").innerHTML = cols.map(list => {
+    const cells = list.map(p => `<div><img src="${esc(p.thumb)}" alt="" loading="lazy"></div>`).join("");
+    return `<div class="c">${cells}${cells}</div>`;
+  }).join("");
+
+  /* logo marquee */
+  const lm = CLIENTS.map(c => `<span><i></i>${esc(c)}</span>`).join("");
+  document.getElementById("lm").innerHTML = `<div class="g">${lm}</div><div class="g" aria-hidden="true">${lm}</div>`;
+
+  /* bento */
+  const tile = (p, cls, big) => `<a class="bt img glow-border rv ${cls} ${big ? "big" : ""}" href="project.html?p=${p.slug}">
+      ${src(p) ? `<img src="${esc(src(p))}" alt="${esc(p.title)} by Generate Design" loading="lazy">` : `<div class="noimg">${esc(p.title)}</div>`}
+      <span class="cap"><span><b>${esc(p.title)}</b><small>${esc(p.client)} · ${esc(p.disciplines[0])}</small></span><span class="go">${arrow}</span></span></a>`;
+  const q = QUOTES[0];
+  document.getElementById("bento").innerHTML =
+    tile(by("happy-healthy"), "ba", true) +
+    `<div class="bt stat glass rv bb"><svg class="ring" viewBox="0 0 74 74"><circle class="bg" cx="37" cy="37" r="32"/><circle class="fg" cx="37" cy="37" r="32" transform="rotate(-90 37 37)"/></svg><b class="gt">${PROJECTS.length}</b><p>projects across ${DISCIPLINES.length} disciplines</p></div>` +
+    tile(by("sunkist"), "bc") +
+    tile(by("storr"), "bd2") +
+    tile(by("john-deere-gator"), "be", true) +
+    `<div class="bt qt rv bf"><p>“${esc(q.text)}”</p><small><b style="color:#fff">${esc(q.name)}</b> · ${esc(q.role)}</small></div>` +
+    `<a class="bt all rv bg2" href="work.html"><b>See all ${PROJECTS.length} projects</b><span class="go2">${arrow}</span></a>` +
+    tile(by("invisalign-go"), "bh") + tile(by("methodsense"), "bi");
+
+  /* word + image marquee: each discipline word followed by a photo from that discipline */
+  const pick = d => (PROJECTS.find(p => p.disciplines.includes(d) && p.thumb && !/Logos|logo/i.test(p.thumb)) || PROJECTS.find(p => p.disciplines.includes(d) && p.thumb) || {}).thumb;
+  const seq = list => `<div class="grp">${list.map(d => { const im = pick(d); return `<span class="pmw">${esc(d)}</span>${im ? `<span class="pmi"><img src="${esc(im)}" alt="" loading="lazy"></span>` : ""}`; }).join("")}</div>`;
+  const rowA = ["Branding", "Packaging", "Print", "Environmental"], rowB = ["Digital Ads", "Apps", "Illustration", "Web"];
+  document.getElementById("pm1").innerHTML = seq(rowA) + seq(rowA) + seq(rowA);
+  document.getElementById("pm2").innerHTML = seq(rowB) + seq(rowB) + seq(rowB);
+
+  /* flip cards */
+  const ICONS = {
+    Branding: '<path d="M14 40 34 20l6 6-20 20H14v-6Z"/><path d="m30 24 6 6"/><path d="M8 10h14M8 16h9"/>',
+    Packaging: '<path d="M26 6 44 15v22L26 46 8 37V15Z"/><path d="M8 15l18 9 18-9M26 24v22M17 10.5l18 9"/>',
+    Print: '<path d="M6 12c6-3 13-3 20 2v30c-7-5-14-5-20-2Z"/><path d="M46 12c-6-3-13-3-20 2v30c7-5 14-5 20-2Z"/>',
+    Web: '<rect x="6" y="9" width="40" height="27" rx="3"/><path d="M18 44h16M26 36v8M6 16h40"/>',
+    Environmental: '<path d="M6 44h40M10 44V18l16-10 16 10v26"/><path d="M20 44V30h12v14"/>',
+    "Digital Ads": '<rect x="14" y="5" width="24" height="42" rx="4"/><path d="M22 41h8M19 14h14v12H19Z"/>',
+    Illustration: '<path d="M8 44c4-1 6-3 7-7l20-20 5 5-20 20c-4 1-6 3-7 7"/><path d="m31 21 5 5"/>',
+    Apps: '<rect x="6" y="6" width="17" height="17" rx="4"/><rect x="29" y="6" width="17" height="17" rx="4"/><rect x="6" y="29" width="17" height="17" rx="4"/><path d="M37.5 30v15M30 37.5h15"/>'
+  };
+  const DESC = { Branding: "Logos, identity systems, naming and brand guides that make a business unmistakable.", Packaging: "Shelf-ready packaging that wins the aisle, from snack packs to case packs.", Print: "Brochures, magazines, newsletters and mailers people keep.", Web: "Custom websites, WordPress and e-commerce built to convert.", Environmental: "Showrooms, sales centers and experience rooms that tell your story.", "Digital Ads": "Campaign artwork for dealer screens, social feeds and LinkedIn.", Illustration: "Illustrated activity books, reports and product art.", Apps: "Mobile app design for startups and growing brands." };
+  document.getElementById("flips").innerHTML = DISCIPLINES.map(d => {
+    const n = PROJECTS.filter(p => p.disciplines.includes(d)).length;
+    return `<div class="flip rv" tabindex="0" aria-label="${esc(d)}: ${n} projects"><div class="in">
+      <div class="fc fr"><span class="ico"><svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[d] || ""}</svg></span><h3>${esc(d)}</h3><small>${n} project${n === 1 ? "" : "s"}<i>Hover to flip ↻</i></small></div>
+      <div class="fc bk"><h3>${esc(d)}</h3><p>${esc(DESC[d] || "")}</p><a href="work.html#${key(d)}">View ${n} project${n === 1 ? "" : "s"} ${arrow}</a></div>
+    </div></div>`;
+  }).join("");
+  document.querySelectorAll(".flip").forEach(f => f.addEventListener("click", e => { if (!e.target.closest("a")) f.classList.toggle("on"); }));
+
+  /* testimonial wall */
+  const star5 = '<span class="stars">' + '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>'.repeat(5) + "</span>";
+  const ini = n => n.replace(/^Dr\. /, "").split(" ").map(w => w[0]).join("").slice(0, 2);
+  const card = q => `<figure class="tq glass" style="margin:0">${star5}<p>“${esc(q.text)}”</p><figcaption class="who"><span class="av">${esc(ini(q.name))}</span><span><b>${esc(q.name)}</b><small>${esc(q.role)}</small></span></figcaption></figure>`;
+  const rot = k => QUOTES.slice(k).concat(QUOTES.slice(0, k));
+  document.getElementById("wall").innerHTML = [0, 2, 4].map(k => { const h = rot(k).map(card).join(""); return `<div class="col">${h}${h}</div>`; }).join("");
+}
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fancy.js"></script>
+<script>
+{
+  if (window.FX?.ok) {
+    document.querySelectorAll(".ct").forEach(el => {
+      const to = +el.dataset.to, from = +(el.dataset.from || 0), c = { v: from };
+      el.textContent = from;
+      gsap.to(c, { v: to, duration: 2.2, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 92%" }, onUpdate: () => el.textContent = Math.round(c.v) });
+    });
+    gsap.to(".iso", { yPercent: 8, scale: 1.08, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.from(".hero .badge, .hero .lead, .hero .acts, .hero .proof", { y: 30, opacity: 0, duration: 1.2, ease: "expo.out", stagger: .1, delay: .5 });
+    /* bento cards tilt toward the pointer */
+    document.querySelectorAll(".bt").forEach(t => {
+      t.addEventListener("pointermove", e => { const r = t.getBoundingClientRect(); gsap.to(t, { rotateY: ((e.clientX - r.left) / r.width - .5) * 6, rotateX: -((e.clientY - r.top) / r.height - .5) * 6, transformPerspective: 1000, duration: .5 }); });
+      t.addEventListener("pointerleave", () => gsap.to(t, { rotateX: 0, rotateY: 0, duration: .8, ease: "elastic.out(1,.4)" }));
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — Generate Design</title>
+<meta name="description" content="Generate Design is a full-service creative branding agency in Raleigh, NC, working since 1998.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="about">
+
+<style>
+.ahero{position:relative;padding:clamp(170px,17vw,230px) 0 clamp(80px,9vw,130px);text-align:center}
+.ahero h1{font-size:clamp(44px,6.8vw,104px);font-weight:800;letter-spacing:-.055em;line-height:.95;max-width:15ch;margin:0 auto}
+.ahero h1 .gt{font-style:italic}
+.ahero .lead{margin:26px auto 0}
+.fl{position:absolute;z-index:1;padding:14px 18px;border-radius:20px;text-align:left;animation:bob 6s ease-in-out infinite}
+.fl b{display:block;font:800 26px/1 var(--display);letter-spacing:-.04em}
+.fl small{color:var(--dim);font-size:13px}
+.fl.f1{left:4%;top:34%}.fl.f2{right:5%;top:28%;animation-delay:-2s}.fl.f3{left:9%;bottom:10%;animation-delay:-4s}.fl.f4{right:10%;bottom:14%;animation-delay:-1s}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@media(max-width:1100px){.fl{display:none}}
+
+/* story with fanned image stack */
+.story{overflow:clip;overflow-clip-margin:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.fan{position:relative;aspect-ratio:1/1;max-width:560px}
+.fan figure{position:absolute;margin:0;width:62%;aspect-ratio:4/5;border-radius:24px;overflow:hidden;border:6px solid #15151b;box-shadow:0 40px 80px -30px #000;background:#15151b;transition:transform .8s var(--ease)}
+.fan figure img{width:100%;height:100%;object-fit:cover}
+.fan figure:nth-child(1){left:0;top:8%;transform:rotate(-10deg)}
+.fan figure:nth-child(2){left:19%;top:0;transform:rotate(2deg);z-index:2}
+.fan figure:nth-child(3){right:0;top:12%;transform:rotate(12deg)}
+.fan:hover figure:nth-child(1){transform:rotate(-16deg) translateX(-30px)}
+.fan:hover figure:nth-child(3){transform:rotate(18deg) translateX(30px)}
+.fan:hover figure:nth-child(2){transform:rotate(0) translateY(-14px)}
+.story p{font-size:19px;color:var(--dim);margin:0 0 20px}
+.story p b{color:#fff}
+@media(max-width:860px){.story{grid-template-columns:1fr}.fan{max-width:360px;margin:0 auto;width:86%}}
+
+/* why cards */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.wc{padding:28px 24px;display:flex;flex-direction:column;gap:14px;min-height:260px;transition:transform .5s var(--ease)}
+.wc:hover{transform:translateY(-6px)}
+.wc .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(224,176,129,.25),rgba(167,118,77,.05));border:1px solid rgba(224,176,129,.3);color:var(--amber)}
+.wc .ic svg{width:28px;height:28px}
+.wc h3{font-size:21px;margin-top:auto}
+.wc p{margin:0;color:var(--dim);font-size:15px}
+@media(max-width:1000px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.why{grid-template-columns:1fr}}
+
+/* services accordion */
+.acc{display:grid;gap:12px;max-width:1000px;margin:0 auto}
+.ai{border-radius:22px;overflow:hidden;transition:background .4s,border-color .4s}
+.ai.open{background:var(--panel2);border-color:rgba(224,176,129,.35)}
+.ai button{width:100%;display:flex;align-items:center;gap:20px;padding:24px 26px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.ai .n{font:800 15px var(--display);color:var(--amber);width:28px}
+.ai h3{flex:1;font-size:clamp(20px,2vw,28px)}
+.ai .pl{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--stroke2);position:relative;transition:.5s var(--ease)}
+.ai .pl::before,.ai .pl::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:currentColor;border-radius:2px;transition:transform .5s var(--ease)}
+.ai .pl::after{transform:rotate(90deg)}
+.ai.open .pl{background:var(--grad);color:#1a120b;border-color:transparent;transform:rotate(180deg)}
+.ai.open .pl::after{transform:rotate(0)}
+.ai .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.ai.open .bd{grid-template-rows:1fr}
+.ai .bd>div{overflow:hidden}
+.ai .chs{display:flex;flex-wrap:wrap;gap:8px;padding:0 26px 26px 74px}
+.ai .chs span{padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);font:600 14px var(--display);color:var(--text)}
+@media(max-width:600px){.ai .chs{padding-left:26px}.ai .n{display:none}}
+
+/* recognition with shine */
+.rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rb{position:relative;overflow:hidden;padding:26px 22px;border-radius:20px;display:flex;align-items:center;gap:14px;font:700 17px var(--display)}
+.rb::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-20deg);animation:sweep 5s ease-in-out infinite}
+.rb:nth-child(2)::after{animation-delay:1.2s}.rb:nth-child(3)::after{animation-delay:2.4s}.rb:nth-child(4)::after{animation-delay:3.6s}
+@keyframes sweep{0%,60%{left:-80%}100%{left:140%}}
+.rb i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center;color:#1a120b}
+.rb i svg{width:22px;height:22px}
+.rb small{display:block;color:var(--mute);font:500 13px var(--body)}
+@media(max-width:900px){.rec{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.rec{grid-template-columns:1fr}}
+
+/* make-a-wish */
+.maw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(28px,4vw,56px)}
+.maw .lg{width:clamp(150px,16vw,220px);aspect-ratio:3/2;border-radius:20px;background:#fff;display:grid;place-items:center;padding:16px}
+.maw .lg img{max-height:100%;width:auto}
+.maw p{margin:12px 0 0;color:var(--dim);font-size:18px;max-width:58ch}
+@media(max-width:700px){.maw{grid-template-columns:1fr}}
+</style>
+
+<section class="ahero">
+  <div class="fl f1 glass glow-border always"><b class="gt">1998</b><small>Founded in Raleigh</small></div>
+  <div class="fl f2 glass"><b class="gt" id="aP">99</b><small>Portfolio projects</small></div>
+  <div class="fl f3 glass"><b class="gt">25+</b><small>Years of experience</small></div>
+  <div class="fl f4 glass glow-border always"><b class="gt">8</b><small>Design disciplines</small></div>
+  <div class="wrap">
+    <span class="eyebrow">About Generate</span>
+    <h1 data-split="load">Whatever business you're in, our business is <span class="gt">your success.</span></h1>
+    <p class="lead">A full-service creative branding agency in Raleigh, NC. Since 1998 we've helped businesses grow with branding, web design, marketing and environmental design.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:20px">
+  <div class="wrap story">
+    <div class="fan rv" id="fan"></div>
+    <div class="rv">
+      <span class="eyebrow">Our story</span>
+      <h2 class="h-l" data-split>Purposeful design. <span class="gt">Lasting partners.</span></h2>
+      <p style="margin-top:26px">Generate opened its doors in Raleigh in <b>1998</b>. More than 25 years later we're still doing what we love: helping businesses that are ready to grow look, feel and function better.</p>
+      <p>We work as an extension of our clients' marketing teams, from naming and strategy to the packaging on the shelf, the website and the walls of the showroom. That's why clients like <b>John Deere, Sunkist and Invisalign</b> keep coming back.</p>
+      <a class="btn" href="work.html" style="margin-top:12px">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Why clients choose us</span><h2 class="h-l" data-split>The Generate <span class="gt">difference.</span></h2></div><p>What our clients tell us keeps them working with Generate year after year.</p></div>
+    <div class="why">
+      <div class="wc glass glow-border rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><h3>One-stop shop</h3><p>Branding, web, design, marketing and software under one roof, so nothing gets lost between agencies.</p></div>
+      <div class="wc glass glow-border rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>25+ years of craft</h3><p>Experience since 1998 across packaging, print, digital and environmental work for brands of every size.</p></div>
+      <div class="wc glass glow-border rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.5 6.7 19.3l1.1-5.9L3.4 9.3l6-.8z"/></svg></span><h3>Industry recognised</h3><p>Recognised and trusted by GDUSA, Logo Lounge, AIGA and Google Partners.</p></div>
+      <div class="wc glass glow-border rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 11l4-4a3 3 0 0 1 4 0l5 5M3 13l5 5a2 2 0 0 0 3 0l1-1M13 17l1 1a2 2 0 0 0 3 0l3-3"/></svg></span><h3>Real partnership</h3><p>Responsive, patient and creative. We act as an extension of your marketing team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh" style="justify-content:center;text-align:center"><div><span class="eyebrow">Services</span><h2 class="h-l" data-split>Everything your <span class="gt">brand needs.</span></h2></div></div>
+    <div class="acc" id="acc"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Recognised &amp; trusted</span><h2 class="h-l" data-split>Respected by <span class="gt">the industry.</span></h2></div></div>
+    <div class="rec">
+      <div class="rb glass rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></i><span>GDUSA<small>Graphic Design USA</small></span></div>
+      <div class="rb glass rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 12 4l8 16H4Z"/></svg></i><span>Logo Lounge<small>Logo design annual</small></span></div>
+      <div class="rb glass rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></i><span>AIGA<small>Professional design association</small></span></div>
+      <div class="rb glass rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></i><span>Google Partners<small>Certified marketing partner</small></span></div>
+    </div>
+    <div class="maw glass glow-border always rv" style="margin-top:16px">
+      <div class="lg"><img src="https://generatedesign.com/wp-content/uploads/2023/05/MAW_ENC_Logo_CMYK-1.png" alt="Make-A-Wish Eastern North Carolina"></div>
+      <div><span class="eyebrow">Giving back</span><h3 class="h-m">Proud partner of Make-A-Wish Eastern North Carolina</h3><p>Their mission of granting life-changing wishes to children with critical illnesses inspires the way we work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh" style="justify-content:center;text-align:center"><div><span class="eyebrow">Client love</span><h2 class="h-l" data-split>In their <span class="gt">own words.</span></h2></div></div>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap"><div class="cta-p glass glow-border always rv">
+    <span class="eyebrow">Let's get acquainted</span><h2 class="h-l">Ready to <span class="gt">grow?</span></h2>
+    <p class="lead">Visit us at 8311 Six Forks Rd., Suite 201, Raleigh, or start the conversation online.</p>
+    <div class="acts"><a class="btn" href="contact.html">Start a project</a><a class="btn-g" href="tel:+19198456310">Call 919-845-6310</a></div>
+  </div></div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const { esc } = GD;
+  document.getElementById("aP").textContent = PROJECTS.length;
+  const by = s => PROJECTS.find(p => p.slug === s);
+  document.getElementById("fan").innerHTML = ["storr", "happy-healthy", "sunkist"].map(by).map(p => `<figure><img src="${esc(p.gallery[0] || p.thumb)}" alt="${esc(p.title)} by Generate Design" loading="lazy"></figure>`).join("");
+
+  /* services from generatedesign.com's own navigation */
+  const SV = [
+    ["Branding", ["Logo design", "Brand identity", "Branding for spaces", "Brand guides", "Strategy", "Naming", "Messaging"]],
+    ["Web development", ["Website development", "Custom web design", "WordPress", "E-commerce", "Website maintenance", "Server management", "Video & commercials"]],
+    ["Design", ["Space & environmental design", "Graphic design", "Logos", "Print", "Packaging", "Illustration", "Photography & videography"]],
+    ["Marketing", ["SEO", "Paid search (SEM)", "Paid media", "Social media marketing", "AI marketing solutions", "Email campaigns", "Content strategy", "Digital advertising"]],
+    ["App & software development", ["Custom SaaS", "Web applications", "Native mobile apps", "Custom software"]]
+  ];
+  const acc = document.getElementById("acc");
+  acc.innerHTML = SV.map(([t, items], i) => `<div class="ai glass rv ${i ? "" : "open"}">
+    <button aria-expanded="${i ? "false" : "true"}" aria-controls="ai${i}"><span class="n">0${i + 1}</span><h3>${esc(t)}</h3><span class="pl" aria-hidden="true"></span></button>
+    <div class="bd" id="ai${i}"><div><div class="chs">${items.map(x => `<span>${esc(x)}</span>`).join("")}</div></div></div></div>`).join("");
+  acc.querySelectorAll(".ai button").forEach(b => b.addEventListener("click", () => {
+    const it = b.parentElement, open = !it.classList.contains("open");
+    acc.querySelectorAll(".ai").forEach(x => { x.classList.remove("open"); x.querySelector("button").setAttribute("aria-expanded", "false"); });
+    if (open) { it.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
+    setTimeout(() => window.FX?.ok && ScrollTrigger.refresh(), 650);
+  }));
+
+  /* testimonial wall */
+  const star5 = '<span class="stars">' + '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>'.repeat(5) + "</span>";
+  const ini = n => n.replace(/^Dr\. /, "").split(" ").map(w => w[0]).join("").slice(0, 2);
+  const card = q => `<figure class="tq glass" style="margin:0">${star5}<p>“${esc(q.text)}”</p><figcaption class="who"><span class="av">${esc(ini(q.name))}</span><span><b>${esc(q.name)}</b><small>${esc(q.role)}</small></span></figcaption></figure>`;
+  const rot = k => QUOTES.slice(k).concat(QUOTES.slice(0, k));
+  document.getElementById("wall").innerHTML = [1, 3, 5].map(k => { const h = rot(k).map(card).join(""); return `<div class="col">${h}${h}</div>`; }).join("");
+}
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fancy.js"></script>
+</body>
+</html>

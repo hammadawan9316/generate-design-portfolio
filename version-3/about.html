@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — Generate Design</title>
+<meta name="description" content="Behind the scenes at Generate Design, a full-service creative agency in Raleigh, NC since 1998.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="about">
+
+<style>
+.ah{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.ah .bg{position:absolute;inset:0}
+.ah .bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) brightness(.38)}
+.ah::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.5),transparent 35%,#050505)}
+.ah .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(50px,8vh,100px)}
+.ah h1{font-size:clamp(76px,14vw,250px);line-height:.82}
+.ah .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:end;margin-top:26px}
+.ah .lead{color:#cfc8be;margin:0}
+@media(max-width:860px){.ah .row{grid-template-columns:1fr}}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);align-items:start}
+.story .yr{font:400 clamp(110px,15vw,260px)/.8 var(--title);color:transparent;-webkit-text-stroke:1px var(--amber)}
+.story p{margin:0 0 22px;font-size:19px;color:var(--smoke)}
+.story p b{color:var(--bone);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;border-top:1px solid var(--line);padding-top:26px}
+.stats b{display:block;font:400 clamp(40px,4vw,64px)/.9 var(--title)}
+.stats span{color:var(--smoke);font-size:14px}
+@media(max-width:860px){.story{grid-template-columns:1fr}}
+.crew .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,60px);align-items:baseline;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line);transition:background .5s}
+.crew .r:first-child{border-top:1px solid var(--line)}
+.crew .r:hover{background:linear-gradient(90deg,rgba(167,118,77,.12),transparent 70%)}
+.crew h3{font-size:clamp(40px,5vw,84px);transition:color .4s,transform .6s var(--ease)}
+.crew .r:hover h3{color:var(--amber);transform:translateX(12px)}
+.crew ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.crew li{font:600 12px/2 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--smoke)}
+@media(max-width:760px){.crew .r{grid-template-columns:1fr}}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.four div{background:var(--bg);padding:clamp(26px,3vw,40px);min-height:300px;display:flex;flex-direction:column;transition:background .5s}
+.four div:hover{background:#0f0e0d}
+.four b{font:400 clamp(60px,6vw,96px)/.8 var(--title);color:transparent;-webkit-text-stroke:1px var(--amber);transition:color .5s}
+.four div:hover b{color:var(--amber)}
+.four h3{font-size:clamp(26px,2.4vw,36px);margin-top:auto}
+.four p{margin:12px 0 0;color:var(--smoke);font-size:15px}
+@media(max-width:1000px){.four{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.four{grid-template-columns:1fr}}
+.laurels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.lau{position:relative;display:grid;place-items:center;text-align:center;aspect-ratio:1/1;max-width:260px;margin:0 auto;width:100%}
+.lau svg{position:absolute;inset:0;width:100%;height:100%;color:var(--amber);opacity:.85}
+.lau div{position:relative;padding:0 26%}
+.lau small{display:block;font:600 9px var(--ui);letter-spacing:.28em;text-transform:uppercase;color:var(--smoke)}
+.lau b{display:block;font:400 clamp(22px,2.2vw,32px)/1 var(--title);text-transform:uppercase;margin:8px 0}
+@media(max-width:860px){.laurels{grid-template-columns:1fr 1fr}}
+.maw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(30px,4vw,56px) 0;margin-top:clamp(60px,7vw,100px)}
+.maw .lg{width:clamp(150px,16vw,220px);aspect-ratio:3/2;background:#fff;display:grid;place-items:center;padding:16px}
+.maw .lg img{max-height:100%;width:auto}
+.maw p{margin:12px 0 0;color:var(--smoke);font-size:18px;max-width:58ch}
+@media(max-width:700px){.maw{grid-template-columns:1fr}}
+.pulls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px) clamp(30px,5vw,80px)}
+.pulls figure{margin:0;position:relative;padding-left:clamp(50px,5vw,80px)}
+.pulls figure::before{content:"“";position:absolute;left:0;top:-10px;font:400 clamp(80px,8vw,130px)/1 var(--title);color:var(--copper)}
+.pulls blockquote{margin:0;font:400 clamp(26px,2.6vw,42px)/1.02 var(--title);text-transform:uppercase}
+.pulls figcaption{margin-top:16px}
+@media(max-width:760px){.pulls{grid-template-columns:1fr}}
+</style>
+
+<section class="ah">
+  <div class="bg"><img id="ahBg" alt=""></div>
+  <div class="wrap in">
+    <p class="cap am" style="margin:0 0 16px">About Generate</p>
+    <h1 data-split="load">Behind the <span class="am">scenes</span></h1>
+    <div class="row"><p class="lead">Generate is a full-service creative branding agency in Raleigh, NC. Since 1998 we've helped businesses grow with branding, web design, marketing and environmental design.</p>
+      <a class="btn" href="#story" style="justify-self:start">Our story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M6 15l6 6 6-6"/></svg></a></div>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap story">
+    <div class="rv"><p class="cap am" style="margin:0 0 20px">In production since</p><div class="yr">1998</div></div>
+    <div class="rv">
+      <p>Generate opened its doors in Raleigh in <b>1998</b>. More than 25 years later we're still doing what we love: helping businesses that are ready to grow look, feel and function better.</p>
+      <p>We work as an extension of our clients' marketing teams, from naming and strategy to the packaging on the shelf, the website and the walls of the showroom. That's why clients like <b>John Deere, Sunkist and Invisalign</b> keep coming back.</p>
+      <p style="font:400 clamp(26px,2.6vw,40px)/1 var(--title);text-transform:uppercase;color:var(--bone)">Whatever business you're in, our business is <span class="am">your success.</span></p>
+      <div class="stats"><div><b id="sP">99</b><span>Projects in the portfolio</span></div><div><b>25+</b><span>Years in business</span></div><div><b id="sD">8</b><span>Design disciplines</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="rule" style="margin-bottom:20px"><span class="cap am">The crew · Services</span></div>
+    <h2 class="t-l rv" style="margin-bottom:clamp(40px,5vw,70px)">Every department <span class="am">in house.</span></h2>
+    <div class="crew" id="crew"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="rule" style="margin-bottom:20px"><span class="cap am">Why clients choose us</span></div>
+    <h2 class="t-l rv" style="margin-bottom:clamp(40px,5vw,70px)">The Generate <span class="am">difference.</span></h2>
+    <div class="four">
+      <div class="rv"><b>01</b><h3>One-stop shop</h3><p>Branding, web, design, marketing and software under one roof, so nothing gets lost between agencies.</p></div>
+      <div class="rv"><b>02</b><h3>25+ years of craft</h3><p>Experience since 1998 across packaging, print, digital and environmental work for brands of every size.</p></div>
+      <div class="rv"><b>03</b><h3>Industry recognised</h3><p>Recognised and trusted by GDUSA, Logo Lounge, AIGA and Google Partners.</p></div>
+      <div class="rv"><b>04</b><h3>Real partnership</h3><p>Responsive, patient and creative. We act as an extension of your marketing team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="rule" style="margin-bottom:50px"><span class="cap am">Recognised &amp; trusted by</span></div>
+    <div class="laurels" id="laurels"></div>
+    <div class="maw rv">
+      <div class="lg"><img src="https://generatedesign.com/wp-content/uploads/2023/05/MAW_ENC_Logo_CMYK-1.png" alt="Make-A-Wish Eastern North Carolina"></div>
+      <div><span class="cap am">Giving back</span><h3 class="t-m" style="margin-top:10px">Proud partner of Make-A-Wish Eastern North Carolina</h3><p>Their mission of granting life-changing wishes to children with critical illnesses inspires the way we work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="rule" style="margin-bottom:50px"><span class="cap am">From our clients</span></div>
+    <div class="pulls" id="pulls"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="bgimg"><img id="ctaBg" alt=""></div>
+  <div class="in"><p class="cap am">Let's get acquainted</p><h2 data-split>Ready to <span class="am">roll?</span></h2><p>Visit us at 8311 Six Forks Rd., Suite 201, Raleigh, or start the conversation online.</p>
+    <div class="acts"><a class="btn solid" href="contact.html">Start a project</a><a class="btn" href="tel:+19198456310">919-845-6310</a></div></div>
+</section>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>
+{
+  const { esc } = GD;
+  const by = s => PROJECTS.find(p => p.slug === s);
+  document.getElementById("ahBg").src = by("storr").gallery[1] || by("storr").thumb;
+  document.getElementById("ctaBg").src = (by("trilliant") || by("storr")).thumb;
+  document.getElementById("sP").textContent = PROJECTS.length;
+  document.getElementById("sD").textContent = DISCIPLINES.length;
+  /* services from generatedesign.com's own navigation */
+  const SV = [
+    ["Branding", ["Logo design", "Brand identity", "Branding for spaces", "Brand guides", "Strategy", "Naming", "Messaging"]],
+    ["Web", ["Website development", "Custom web design", "WordPress", "E-commerce", "Website maintenance", "Server management", "Video & commercials"]],
+    ["Design", ["Space & environmental design", "Graphic design", "Logos", "Print", "Packaging", "Illustration", "Photography & videography"]],
+    ["Marketing", ["SEO", "Paid search (SEM)", "Paid media", "Social media marketing", "AI marketing solutions", "Email campaigns", "Content strategy", "Digital advertising"]],
+    ["Software", ["Custom SaaS", "Web applications", "Native mobile apps", "Custom software"]]
+  ];
+  document.getElementById("crew").innerHTML = SV.map(([t, items]) => `<div class="r rv"><h3>${esc(t)}</h3><ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+  const wreath = '<svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="lf">' +
+    Array.from({ length: 9 }, (_, k) => { const deg = 112 + k * 17, a = deg * Math.PI / 180, x = 100 + 80 * Math.cos(a), y = 100 + 80 * Math.sin(a), r = deg + 90; return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="13" transform="rotate(${r} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join("") +
+    '</g><use href="#lf" transform="translate(200 0) scale(-1 1)"/></svg>';
+  document.getElementById("laurels").innerHTML = [["GDUSA", "Graphic Design USA"], ["Logo Lounge", "Logo design"], ["AIGA", "Design association"], ["Google Partners", "Marketing"]]
+    .map(([n, s]) => `<div class="lau rv">${wreath.replace('id="lf"', `id="lf${n.replace(/\W/g, "")}"`).replace('href="#lf"', `href="#lf${n.replace(/\W/g, "")}"`)}<div><small>Recognised &amp; trusted</small><b>${esc(n)}</b><small>${esc(s)}</small></div></div>`).join("");
+  document.getElementById("pulls").innerHTML = QUOTES.slice(0, 6).map(q => `<figure class="rv"><blockquote>${esc(q.text)}</blockquote><figcaption class="cap am">${esc(q.name)} · ${esc(q.role)}</figcaption></figure>`).join("");
+}
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fancy.js"></script>
+<script>
+  if (window.FX?.ok) gsap.to(".ah .bg img", { scale: 1.15, ease: "none", scrollTrigger: { trigger: ".ah", start: "top top", end: "bottom top", scrub: true } });
+</script>
+</body>
+</html>

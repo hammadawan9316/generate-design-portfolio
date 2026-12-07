@@ -19,7 +19,7 @@
 .ah .bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) brightness(.38)}
 .ah::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.5),transparent 35%,#050505)}
 .ah .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(50px,8vh,100px)}
-.ah h1{font-size:clamp(76px,14vw,250px);line-height:.82}
+.ah h1{font-size:clamp(60px,min(12.5vw,19svh),236px);line-height:.98}
 .ah .row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:end;margin-top:26px}
 .ah .lead{color:#cfc8be;margin:0}
 @media(max-width:860px){.ah .row{grid-template-columns:1fr}}
@@ -34,7 +34,7 @@
 .crew .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,60px);align-items:baseline;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line);transition:background .5s}
 .crew .r:first-child{border-top:1px solid var(--line)}
 .crew .r:hover{background:linear-gradient(90deg,rgba(167,118,77,.12),transparent 70%)}
-.crew h3{font-size:clamp(40px,5vw,84px);transition:color .4s,transform .6s var(--ease)}
+.crew h3{font-size:clamp(40px,5vw,84px);line-height:1;transition:color .4s,transform .6s var(--ease)}
 .crew .r:hover h3{color:var(--amber);transform:translateX(12px)}
 .crew ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
 .crew li{font:600 12px/2 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--smoke)}
@@ -63,7 +63,7 @@
 .pulls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px) clamp(30px,5vw,80px)}
 .pulls figure{margin:0;position:relative;padding-left:clamp(50px,5vw,80px)}
 .pulls figure::before{content:"“";position:absolute;left:0;top:-10px;font:400 clamp(80px,8vw,130px)/1 var(--title);color:var(--copper)}
-.pulls blockquote{margin:0;font:400 clamp(26px,2.6vw,42px)/1.02 var(--title);text-transform:uppercase}
+.pulls blockquote{margin:0;font:400 clamp(26px,2.6vw,42px)/1.12 var(--title);text-transform:uppercase}
 .pulls figcaption{margin-top:16px}
 @media(max-width:760px){.pulls{grid-template-columns:1fr}}
 </style>

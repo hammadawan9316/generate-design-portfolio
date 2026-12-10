@@ -15,6 +15,7 @@
 
 <!-- ============ HERO: isometric moving wall of work ============ -->
 <style>
+.band{padding:clamp(40px,4.2vw,60px) 0}
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:140px 0 90px}
 .iso{position:absolute;inset:-30% -20%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;transform:rotateX(52deg) rotateZ(-32deg);transform-style:preserve-3d;opacity:.55}
 .iso .c{display:flex;flex-direction:column;gap:22px;animation:isoUp 46s linear infinite}
@@ -55,7 +56,7 @@
 </section>
 
 <!-- ============ CLIENT LOGO MARQUEE ============ -->
-<section style="padding:10px 0 60px" aria-label="Clients">
+<section style="padding:10px 0 clamp(40px,4.2vw,60px)" aria-label="Clients">
   <p class="dim" style="text-align:center;font:600 13px var(--display);margin:0 0 22px">Brands we've helped grow</p>
   <div class="lm"><div class="t" id="lm"></div></div>
 </section>
@@ -101,18 +102,18 @@
 }
 @media(max-width:560px){.bento{grid-template-columns:1fr;grid-auto-rows:260px}.bento>*{grid-column:auto!important;grid-row:auto!important}}
 </style>
-<section class="band" id="work" style="padding-top:clamp(40px,5vw,80px)">
+<section class="band" id="work">
   <div class="wrap">
     <div class="sh"><div><span class="eyebrow">Selected work</span><h2 class="h-l" data-split>Work that <span class="gt">gets noticed.</span></h2></div>
       <p>A handful of favourites from more than 25 years of branding, packaging, print and digital work.</p></div>
     <div class="bento" id="bento"></div>
   </div>
-  <svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f3e3cf"/><stop offset="1" stop-color="#a7764d"/></linearGradient></defs></svg>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#f3e3cf"/><stop offset="1" stop-color="#a7764d"/></linearGradient></defs></svg>
 </section>
 
 <!-- ============ WORD + IMAGE MARQUEE ============ -->
 <style>
-.pm{padding:clamp(40px,5vw,70px) 0;overflow:hidden;display:grid;gap:clamp(8px,1vw,14px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pm{padding:clamp(40px,4.2vw,60px) 0;overflow:hidden;display:grid;gap:clamp(8px,1vw,14px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .pm .row{display:flex;width:max-content;animation:hmq 55s linear infinite}
 .pm .row.r2{animation-direction:reverse;animation-duration:65s}
 .pm:hover .row{animation-play-state:paused}
@@ -169,7 +170,7 @@
 .st>span{display:block;margin-top:12px;color:var(--dim);font-size:15px}
 @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
 </style>
-<section class="band" style="padding-top:0">
+<section class="band">
   <div class="wrap stats">
     <div class="st glass glow-border rv"><b><span class="ct" data-to="99" id="ctP">99</span></b><span>Projects in the portfolio</span></div>
     <div class="st glass glow-border rv"><b><span class="ct" data-to="25">25</span><sup>+</sup></b><span>Years putting brands in motion</span></div>
@@ -179,7 +180,7 @@
 </section>
 
 <!-- ============ TESTIMONIAL WALL ============ -->
-<section class="band" style="padding-top:clamp(40px,5vw,70px)">
+<section class="band">
   <div class="wrap">
     <div class="sh" style="justify-content:center;text-align:center"><div><span class="eyebrow">Client love</span><h2 class="h-l" data-split>Partners, <span class="gt">not vendors.</span></h2></div></div>
     <div class="wall" id="wall"></div>
@@ -187,7 +188,7 @@
 </section>
 
 <!-- ============ CTA ============ -->
-<section class="band" style="padding-top:20px">
+<section class="band">
   <div class="wrap">
     <div class="cta-p glass glow-border always rv">
       <span class="eyebrow">Let's get acquainted</span>

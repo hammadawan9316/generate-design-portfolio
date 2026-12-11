@@ -13,6 +13,7 @@
 <body data-page="work">
 
 <style>
+.band{padding:clamp(40px,4.2vw,60px) 0}
 .crumbs{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font:600 13px var(--display);color:var(--dim)}
 .crumbs a{text-decoration:none;color:var(--dim)}.crumbs a:hover{color:var(--amber)}
 .crumbs i{width:4px;height:4px;border-radius:50%;background:var(--amber)}
@@ -161,22 +162,22 @@
     </div>
     ${p.highlights ? `<div class="hls">${p.highlights.map(([b, s]) => `<div class="hl glass glow-border rv"><b class="gt">${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>` : ""}
   </div></section>` : `
-  <section class="band" style="padding-bottom:40px"><div class="wrap">
+  <section class="band"><div class="wrap">
     <div class="ab glass glow-border rv"><div><span class="eyebrow">About this project</span><h2 class="h-m">${esc(p.title)}</h2>
       <p>${p.summary ? esc(p.summary) : `A ${esc(p.disciplines[0].toLowerCase())} project for ${esc(p.client)}. See the full piece on the Generate Design website.`}</p></div>
       <div class="acts"><a class="btn" href="${esc(p.source)}" target="_blank" rel="noopener">View on generatedesign.com ${arrow}</a><a class="btn-g" href="work.html#${key(p.disciplines[0])}">More ${esc(p.disciplines[0])} work</a></div></div>
   </div></section>`}
 
-  ${rest.length ? `<section class="band" style="padding-top:0"><div class="wrap">
+  ${rest.length ? `<section class="band"><div class="wrap">
     <div class="sh"><div><span class="eyebrow">The work</span><h2 class="h-l" data-split>Up <span class="gt">close.</span></h2></div><p>Click any image to open the viewer.</p></div>
     <div class="gal">${rest.map((s, k) => `<figure data-i="${k + 1}" data-cursor="Zoom" data-reveal-img>${pic(s, alt(k + 2))}</figure>`).join("")}</div>
   </div></section>` : ""}
 
-  ${p.quote ? `<section class="band" style="padding-top:0"><div class="wrap"><figure class="bq glass glow-border always rv" style="margin:0 auto">
+  ${p.quote ? `<section class="band"><div class="wrap"><figure class="bq glass glow-border always rv" style="margin:0 auto">
     <blockquote>“${esc(p.quote.text)}”</blockquote>
     <figcaption class="who"><span class="av">${esc(ini(p.quote.name))}</span><span><b>${esc(p.quote.name)}</b><small>${esc(p.quote.role)}</small></span></figcaption></figure></div></section>` : ""}
 
-  <section class="band" style="padding-top:20px"><div class="wrap">
+  <section class="band"><div class="wrap">
     <div class="pn">
       <a class="glass" href="project.html?p=${prev.slug}"><span class="th">${prev.thumb || prev.gallery[0] ? `<img src="${esc(prev.gallery[0] || prev.thumb)}" alt="" loading="lazy">` : `<span class="noimg" style="position:absolute;inset:0"></span>`}</span><span><small>← Previous project</small><b>${esc(prev.title)}</b></span></a>
       <a class="glass nx" href="project.html?p=${next.slug}"><span class="th">${next.thumb || next.gallery[0] ? `<img src="${esc(next.gallery[0] || next.thumb)}" alt="" loading="lazy">` : `<span class="noimg" style="position:absolute;inset:0"></span>`}</span><span><small>Next project →</small><b>${esc(next.title)}</b></span></a>
@@ -185,7 +186,7 @@
     <div class="rel">${rel.map(r => card(r)).join("")}</div>
   </div></section>
 
-  <section class="band" style="padding-top:0"><div class="wrap"><div class="cta-p glass glow-border always rv">
+  <section class="band"><div class="wrap"><div class="cta-p glass glow-border always rv">
     <span class="eyebrow">Like what you see?</span><h2 class="h-l">Let's build <span class="gt">yours next.</span></h2>
     <p class="lead">Bring us the brief. We'll bring the ideas.</p>
     <div class="acts"><a class="btn" href="contact.html">Start a project ${arrow}</a><a class="btn-g" href="tel:+19198456310">Call 919-845-6310</a></div>
